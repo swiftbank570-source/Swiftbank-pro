@@ -113,14 +113,24 @@ function AnimatedRoutes() {
   );
 }
 
+function getRouterBasename(): string | undefined {
+  const baseUrl = import.meta.env.BASE_URL;
+  if (!baseUrl || baseUrl === '/' || baseUrl === './') {
+    return undefined;
+  }
+  return baseUrl.replace(/\/+$/, '');
+}
+
 export default function App() {
+  const basename = getRouterBasename();
+
   return (
     <ErrorBoundary>
       <ThemeProvider>
         <AuthProvider>
           <SettingsProvider>
             <ChatProvider>
-              <BrowserRouter>
+              <BrowserRouter basename={basename}>
                 <AnimatedRoutes />
               </BrowserRouter>
             </ChatProvider>

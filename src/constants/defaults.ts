@@ -28,10 +28,14 @@ export const COUNTRIES: string[] = [
   'Brazil',
 ];
 
-export const DEFAULT_AVATAR_URL = '/src/assets/images/default_user_avatar_1797003362741.jpg';
-export const HERO_IMAGE_URL = '/src/assets/images/hero_swift_banking_1797003363373.jpg';
-export const CARDS_IMAGE_URL = '/src/assets/images/card_showcase_metallic_1797003363647.jpg';
-export const GLOBAL_IMAGE_URL = '/src/assets/images/global_transfers_visual_1797003364847.jpg';
+const ASSET_BASE = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+export const DEFAULT_AVATAR_URL = `${ASSET_BASE}src/assets/images/default_user_avatar_1797003362741.jpg`;
+export const HERO_IMAGE_URL = `${ASSET_BASE}src/assets/images/hero_swift_banking_1797003363373.jpg`;
+export const CARDS_IMAGE_URL = `${ASSET_BASE}src/assets/images/card_showcase_metallic_1797003363647.jpg`;
+export const GLOBAL_IMAGE_URL = `${ASSET_BASE}src/assets/images/global_transfers_visual_1797003364847.jpg`;
 
 export const DEFAULT_LANDING_SETTINGS: LandingSettings = {
   logoUrl: '',

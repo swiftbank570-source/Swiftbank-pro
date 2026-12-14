@@ -17,7 +17,8 @@ export async function uploadToCloudinary(file: File, folder: CloudinaryFolder): 
   }
 
   const token = await currentUser.getIdToken();
-  const sigRes = await fetch('/api/cloudinary/signature', {
+  const apiBase = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+  const sigRes = await fetch(`${apiBase}/api/cloudinary/signature`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -25,6 +26,13 @@ export async function uploadToCloudinary(file: File, folder: CloudinaryFolder): 
     },
     body: JSON.stringify({ folder }),
   });
+
+  const contentType = sigRes.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    throw new Error(
+      'Image upload requires the backend server (/api/cloudinary/signature). On static GitHub Pages, configure VITE_API_BASE_URL or use Vercel.',
+    );
+  }
 
   const sigData = await sigRes.json();
   if (!sigRes.ok || !sigData.configured) {

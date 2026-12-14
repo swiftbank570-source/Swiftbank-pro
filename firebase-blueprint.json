@@ -1,0 +1,284 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Swift Bank customer account and profile record",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 150 },
+        "age": { "type": "number" },
+        "country": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "accountNumber": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{10}$" },
+        "accountStatus": { "type": "string", "enum": ["active", "restricted", "blocked"] },
+        "balance": { "type": "number" },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "pinHash": { "type": "string", "minLength": 64, "maxLength": 128 },
+        "pinSet": { "type": "boolean" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "transferCount": { "type": "number" },
+        "lastTransferId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "age", "country", "accountNumber", "accountStatus", "balance", "pinHash", "pinSet", "role", "transferCount", "createdAt", "updatedAt"]
+    },
+    "AccountLookup": {
+      "title": "AccountLookup",
+      "description": "Minimal non-PII recipient lookup keyed by 10-digit account number",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "accountNumber": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{10}$" }
+      },
+      "required": ["uid", "fullName", "accountNumber"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Explicit admin registry keyed by Firebase UID",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 150 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "Deposit": {
+      "title": "Deposit",
+      "description": "User deposit funding request pending admin verification",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "userEmail": { "type": "string", "minLength": 3, "maxLength": 150 },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "enum": ["bank_transfer", "card", "btc", "usdt_trc20", "usdt_erc20", "usdt_bep20"] },
+        "txHash": { "type": "string", "maxLength": 200 },
+        "receiptUrl": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["Pending", "Processing", "Successful", "Failed"] },
+        "adminNote": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "userName", "userEmail", "amount", "method", "status", "createdAt", "updatedAt"]
+    },
+    "Transfer": {
+      "title": "Transfer",
+      "description": "Local or international transfer record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "senderAccount": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "recipientId": { "type": "string", "maxLength": 128 },
+        "recipientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "recipientAccount": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "transferType": { "type": "string", "enum": ["local", "international"] },
+        "channel": { "type": "string", "enum": ["local", "wire", "crypto", "paypal", "wise", "cashapp", "other"] },
+        "amount": { "type": "number" },
+        "note": { "type": "string", "maxLength": 300 },
+        "detailsSummary": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["Successful", "Pending", "Processing", "Failed"] },
+        "transferNumber": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "senderId", "senderName", "senderAccount", "recipientName", "recipientAccount", "transferType", "channel", "amount", "status", "transferNumber", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "User activity ledger entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["deposit", "transfer_out", "transfer_in", "card_payment"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "subtitle": { "type": "string", "maxLength": 200 },
+        "amount": { "type": "number" },
+        "direction": { "type": "string", "enum": ["credit", "debit"] },
+        "status": { "type": "string", "enum": ["Successful", "Pending", "Processing", "Failed"] },
+        "referenceId": { "type": "string", "maxLength": 128 },
+        "cardId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "type", "title", "amount", "direction", "status", "createdAt"]
+    },
+    "Card": {
+      "title": "Card",
+      "description": "Approved virtual payment card (masked demo credentials only)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "cardholderName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "network": { "type": "string", "enum": ["Visa", "Mastercard", "American Express"] },
+        "level": { "type": "string", "enum": ["Standard", "Gold", "Platinum"] },
+        "currency": { "type": "string", "enum": ["USD"] },
+        "last4": { "type": "string", "minLength": 4, "maxLength": 4, "pattern": "^[0-9]{4}$" },
+        "maskedNumber": { "type": "string", "minLength": 10, "maxLength": 30 },
+        "expiry": { "type": "string", "minLength": 5, "maxLength": 5 },
+        "dailyLimit": { "type": "number" },
+        "balance": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "billingAddress": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "billingCity": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "billingZip": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "cardholderName", "network", "level", "currency", "last4", "maskedNumber", "expiry", "dailyLimit", "balance", "status", "billingAddress", "billingCity", "billingZip", "createdAt", "updatedAt"]
+    },
+    "CardApplication": {
+      "title": "CardApplication",
+      "description": "User request for a new virtual card awaiting admin approval",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userEmail": { "type": "string", "minLength": 3, "maxLength": 150 },
+        "network": { "type": "string", "enum": ["Visa", "Mastercard", "American Express"] },
+        "level": { "type": "string", "enum": ["Standard", "Gold", "Platinum"] },
+        "currency": { "type": "string", "enum": ["USD"] },
+        "dailyLimit": { "type": "number" },
+        "cardholderName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "billingAddress": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "billingCity": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "billingZip": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "agreedToTerms": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "userEmail", "network", "level", "currency", "dailyLimit", "cardholderName", "billingAddress", "billingCity", "billingZip", "agreedToTerms", "status", "createdAt", "updatedAt"]
+    },
+    "MessageThread": {
+      "title": "MessageThread",
+      "description": "Customer support conversation thread",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "userEmail": { "type": "string", "minLength": 3, "maxLength": 150 },
+        "userAvatar": { "type": "string", "maxLength": 500 },
+        "lastMessage": { "type": "string", "maxLength": 500 },
+        "lastSenderRole": { "type": "string", "enum": ["user", "admin"] },
+        "unreadByAdmin": { "type": "boolean" },
+        "unreadByUser": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "userEmail", "lastMessage", "lastSenderRole", "unreadByAdmin", "unreadByUser", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message inside a support thread",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderRole": { "type": "string", "enum": ["user", "admin"] },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "senderId", "senderRole", "senderName", "text", "createdAt"]
+    },
+    "SecurityReview": {
+      "title": "SecurityReview",
+      "description": "Admin-configured account transfer security review rule",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "isRestricted": { "type": "boolean" },
+        "restrictionTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "restrictionMessage": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "triggerTransferNumber": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "isRestricted", "restrictionTitle", "restrictionMessage", "triggerTransferNumber", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User account notification",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "type": { "type": "string", "enum": ["info", "success", "warning"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "message", "type", "read", "createdAt"]
+    },
+    "AppSetting": {
+      "title": "AppSetting",
+      "description": "Landing page, deposit methods, and platform configuration",
+      "type": "object",
+      "properties": {
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private customer banking profiles and balances"
+    },
+    "/accountLookup/{accountNumber}": {
+      "schema": { "$ref": "#/entities/AccountLookup" },
+      "description": "Non-PII account number to display name lookup for local transfers"
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role directory"
+    },
+    "/deposits/{depositId}": {
+      "schema": { "$ref": "#/entities/Deposit" },
+      "description": "Customer deposit requests"
+    },
+    "/transfers/{transferId}": {
+      "schema": { "$ref": "#/entities/Transfer" },
+      "description": "Local and international money transfers"
+    },
+    "/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Unified customer activity ledger"
+    },
+    "/cards/{cardId}": {
+      "schema": { "$ref": "#/entities/Card" },
+      "description": "Issued virtual cards"
+    },
+    "/cardApplications/{applicationId}": {
+      "schema": { "$ref": "#/entities/CardApplication" },
+      "description": "Pending and reviewed card applications"
+    },
+    "/messages/{userId}": {
+      "schema": { "$ref": "#/entities/MessageThread" },
+      "description": "Customer support chat thread"
+    },
+    "/messages/{userId}/items/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Chat messages within a thread"
+    },
+    "/securityReviews/{userId}": {
+      "schema": { "$ref": "#/entities/SecurityReview" },
+      "description": "Transfer restriction settings managed by admin"
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User notifications"
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/AppSetting" },
+      "description": "Landing page, deposit settings, and global app settings"
+    }
+  }
+}

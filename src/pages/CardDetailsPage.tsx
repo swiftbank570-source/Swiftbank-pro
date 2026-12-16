@@ -1,16 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, Check, Copy, RotateCw } from 'lucide-react';
+import { ArrowLeft, Check, Copy, ReceiptText, RotateCw } from 'lucide-react';
 import {
   collection,
   doc,
   limit,
   onSnapshot,
-  orderBy,
   query,
   where,
 } from 'firebase/firestore';
 import { AppShell } from '../components/AppShell';
+import { TransactionReceiptModal } from '../components/TransactionReceiptModal';
+import { TransactionStatusBadge } from '../components/TransactionStatusBadge';
 import { VirtualCardVisual } from '../components/VirtualCardVisual';
 import { useAuth } from '../context/AuthContext';
 import { formatCurrency, formatTimestamp, sortByCreatedDesc } from '../lib/crypto';
@@ -25,6 +26,7 @@ export default function CardDetailsPage() {
   const [flipped, setFlipped] = useState(false);
   const [copied, setCopied] = useState(false);
   const [activity, setActivity] = useState<TransactionRecord[]>([]);
+  const [selectedTx, setSelectedTx] = useState<TransactionRecord | null>(null);
 
   useEffect(() => {
     if (!authReady || !user || !id) return;
@@ -183,7 +185,12 @@ export default function CardDetailsPage() {
               ) : (
                 <div className="divide-y divide-slate-100 dark:divide-slate-800">
                   {activity.map((tx) => (
-                    <div key={tx.id} className="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3">
+                    <button
+                      key={tx.id}
+                      type="button"
+                      onClick={() => setSelectedTx(tx)}
+                      className="w-full text-left px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
+                    >
                       <div className="min-w-0 flex-1">
                         <p className="text-sm font-semibold text-slate-900 dark:text-white truncate">
                           {tx.title}
@@ -192,14 +199,25 @@ export default function CardDetailsPage() {
                           {formatTimestamp(tx.createdAt)}
                         </p>
                       </div>
-                      <div className="text-right shrink-0">
-                        <p className="text-sm font-semibold font-mono-num">
-                          {tx.direction === 'credit' ? '+' : '-'}
-                          {formatCurrency(tx.amount)}
-                        </p>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">{tx.status}</p>
+                      <div className="flex items-center gap-2.5 shrink-0">
+                        <div className="text-right">
+                          <p
+                            className={`text-sm font-semibold font-mono-num ${
+                              tx.direction === 'credit'
+                                ? 'text-emerald-600 dark:text-emerald-400'
+                                : 'text-slate-900 dark:text-white'
+                            }`}
+                          >
+                            {tx.direction === 'credit' ? '+' : '-'}
+                            {formatCurrency(tx.amount)}
+                          </p>
+                          <div className="mt-0.5 flex justify-end">
+                            <TransactionStatusBadge status={tx.status} compact />
+                          </div>
+                        </div>
+                        <ReceiptText className="w-4 h-4 text-slate-400 shrink-0" />
                       </div>
-                    </div>
+                    </button>
                   ))}
                 </div>
               )}
@@ -207,6 +225,11 @@ export default function CardDetailsPage() {
           </>
         )}
       </div>
+
+      <TransactionReceiptModal
+        transaction={selectedTx}
+        onClose={() => setSelectedTx(null)}
+      />
     </AppShell>
   );
 }

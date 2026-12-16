@@ -42,6 +42,11 @@ export default function AdminDepositsPage() {
     try {
       await runTransaction(db, async (tx) => {
         const depRef = doc(db, 'deposits', dep.id);
+        const userRef = doc(db, 'users', dep.userId);
+        const txId = `dep_${dep.id}`;
+        const txRef = doc(db, 'transactions', txId);
+
+        // Execute all Firestore transaction reads before any writes
         const depSnap = await tx.get(depRef);
         if (!depSnap.exists()) throw new Error('Deposit record missing.');
         const liveDep = depSnap.data() as DepositRecord;
@@ -49,11 +54,13 @@ export default function AdminDepositsPage() {
           throw new Error('This deposit has already been finalized.');
         }
 
-        const userRef = doc(db, 'users', dep.userId);
         const userSnap = await tx.get(userRef);
         if (!userSnap.exists()) throw new Error('User record missing.');
         const liveUser = userSnap.data() as UserProfile;
 
+        const txSnap = await tx.get(txRef);
+
+        // Execute all Firestore transaction writes after all reads
         const nextStatus = approve ? 'Successful' : 'Failed';
         tx.update(depRef, {
           status: nextStatus,
@@ -67,9 +74,6 @@ export default function AdminDepositsPage() {
           });
         }
 
-        const txId = `dep_${dep.id}`;
-        const txRef = doc(db, 'transactions', txId);
-        const txSnap = await tx.get(txRef);
         if (txSnap.exists()) {
           tx.update(txRef, { status: nextStatus });
         } else {
@@ -79,7 +83,7 @@ export default function AdminDepositsPage() {
             type: 'deposit',
             title: `Deposit (${dep.method})`,
             subtitle: approve ? 'Verified by admin' : 'Rejected by admin',
-            amount: dep.amount,
+            amount: liveDep.amount,
             direction: 'credit',
             status: nextStatus,
             referenceId: dep.id,
@@ -92,9 +96,10 @@ export default function AdminDepositsPage() {
           id: notifId,
           userId: dep.userId,
           title: approve ? 'Deposit Approved' : 'Deposit Rejected',
-          message: approve
-            ? `Your deposit of ${formatCurrency(dep.amount)} has been verified and credited to your balance.`
-            : `Your deposit request of ${formatCurrency(dep.amount)} could not be verified.`,
+          message: (approve
+            ? `Your deposit of ${formatCurrency(liveDep.amount)} has been verified and credited to your balance.`
+            : `Your deposit request of ${formatCurrency(liveDep.amount)} could not be verified.`
+          ).slice(0, 400),
           type: approve ? 'success' : 'warning',
           read: false,
           createdAt: serverTimestamp(),

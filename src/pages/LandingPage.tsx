@@ -79,11 +79,11 @@ export default function LandingPage() {
   ];
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-slate-100 dark:bg-[#070b14] text-slate-900 dark:text-slate-100">
+    <div className="w-full max-w-full min-h-screen overflow-x-clip bg-slate-100 dark:bg-[#070b14] text-slate-900 dark:text-slate-100">
       {/* Top Bar (Strict 3-zone layout) */}
       <header className="sticky top-0 z-30 bg-slate-100/90 dark:bg-[#070b14]/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
-        <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-8">
-          <Link to="/" className="whitespace-nowrap shrink-0">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-8">
+          <Link to="/" className="min-w-0 whitespace-nowrap shrink-0">
             <span className="sm:hidden">
               <SwiftLogo size="sm" />
             </span>
@@ -107,12 +107,12 @@ export default function LandingPage() {
             </a>
           </nav>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={toggleTheme}
               aria-label="Toggle color theme"
-              className="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-slate-800 transition-colors"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-slate-800 transition-colors shrink-0"
             >
               {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
@@ -120,14 +120,14 @@ export default function LandingPage() {
             {user && profile ? (
               <Link
                 to="/dashboard"
-                className="px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0"
+                className="px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0"
               >
                 Dashboard
               </Link>
             ) : (
               <Link
                 to="/signup"
-                className="px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0"
+                className="px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0"
               >
                 Open Account
               </Link>
@@ -137,7 +137,7 @@ export default function LandingPage() {
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label="Toggle navigation menu"
-              className="md:hidden w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center"
+              className="md:hidden w-9 h-9 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center shrink-0"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -174,13 +174,13 @@ export default function LandingPage() {
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6 min-w-0 flex flex-col justify-center"
           >
-            <p className="text-xs font-medium text-blue-700 dark:text-blue-400 mb-3">
+            <p className="text-xs font-medium text-blue-700 dark:text-blue-400 mb-3 break-words">
               Interactive Digital Banking Demo · Non-Licensed Simulation
             </p>
-            <h1 className="font-display font-bold tracking-tight text-slate-900 dark:text-white text-[clamp(1.85rem,7vw,3.75rem)] leading-[1.08] text-balance break-words">
+            <h1 className="font-display font-bold tracking-tight text-slate-900 dark:text-white text-[clamp(1.75rem,7vw,3.75rem)] leading-[1.1] text-balance break-words [overflow-wrap:anywhere]">
               {landing.heroHeading}
             </h1>
-            <p className="mt-4 sm:mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
+            <p className="mt-4 sm:mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl break-words [overflow-wrap:anywhere]">
               {landing.heroDescription}
             </p>
 
@@ -223,14 +223,14 @@ export default function LandingPage() {
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
-              <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-end justify-between gap-4 text-white">
-                <div>
-                  <p className="text-xs text-blue-300 font-medium">Swift Checking & Virtual Cards</p>
-                  <p className="text-lg font-display font-semibold mt-0.5">
+              <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 flex flex-wrap items-end justify-between gap-2 sm:gap-4 text-white">
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs text-blue-300 font-medium break-words">Swift Checking & Virtual Cards</p>
+                  <p className="text-base sm:text-lg font-display font-semibold mt-0.5 break-words">
                     Everyday money management in one place
                   </p>
                 </div>
-                <span className="text-xs font-mono-num text-slate-200 bg-black/40 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-white/10">
+                <span className="text-xs font-mono-num text-slate-200 bg-black/40 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-white/10 shrink-0">
                   Demo Environment
                 </span>
               </div>
@@ -256,21 +256,21 @@ export default function LandingPage() {
             return (
               <div
                 key={feat.num}
-                className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between"
+                className="min-w-0 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 flex flex-col justify-between"
               >
-                <div>
+                <div className="min-w-0">
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-xs font-mono-num font-medium text-blue-600 dark:text-blue-400">
                       {feat.num}.
                     </span>
-                    <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
                       <Icon className="w-5 h-5" />
                     </div>
                   </div>
-                  <h3 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
+                  <h3 className="font-display text-lg font-semibold text-slate-900 dark:text-white break-words">
                     {feat.title}
                   </h3>
-                  <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed break-words">
                     {feat.description}
                   </p>
                 </div>
@@ -283,7 +283,7 @@ export default function LandingPage() {
       {/* Virtual Cards & Global Payments Split Showcase */}
       <section id="cards" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-slate-200 dark:border-slate-800">
         <div className="grid lg:grid-cols-2 gap-8 items-stretch">
-          <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col">
+          <div className="min-w-0 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col">
             <div className="h-56 sm:h-64 bg-slate-900 overflow-hidden">
               <img
                 src={CARDS_IMAGE_URL}
@@ -292,28 +292,28 @@ export default function LandingPage() {
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
-              <div>
-                <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+            <div className="p-5 sm:p-8 flex-1 flex flex-col justify-between min-w-0">
+              <div className="min-w-0">
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white break-words">
                   Virtual Cards Tailored to Your Limit
                 </h3>
-                <p className="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p className="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed break-words">
                   Choose between Visa, Mastercard, or American Express in Standard, Gold, or Platinum levels. Inspect billing details and flip cards in 3D right from your mobile screen.
                 </p>
               </div>
               <div className="mt-6">
                 <Link
                   to="/signup"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+                  className="inline-flex flex-wrap items-center gap-2 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline"
                 >
                   <span>Apply after opening an account</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </Link>
               </div>
             </div>
           </div>
 
-          <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col">
+          <div className="min-w-0 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col">
             <div className="h-56 sm:h-64 bg-slate-900 overflow-hidden">
               <img
                 src={GLOBAL_IMAGE_URL}
@@ -322,22 +322,22 @@ export default function LandingPage() {
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
-              <div>
-                <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+            <div className="p-5 sm:p-8 flex-1 flex flex-col justify-between min-w-0">
+              <div className="min-w-0">
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white break-words">
                   Local & International Transfers
                 </h3>
-                <p className="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p className="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed break-words">
                   Send money directly to Swift Bank account numbers or initiate international payouts via Wire Transfer, Cryptocurrency, PayPal, Wise, or Cash App with PIN verification.
                 </p>
               </div>
               <div className="mt-6">
                 <Link
                   to="/login"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+                  className="inline-flex flex-wrap items-center gap-2 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline"
                 >
                   <span>Sign in to make a transfer</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </Link>
               </div>
             </div>
@@ -347,23 +347,23 @@ export default function LandingPage() {
 
       {/* About Us & Demo Notice */}
       <section id="about" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-slate-200 dark:border-slate-800">
-        <div className="rounded-3xl bg-blue-50/70 dark:bg-slate-900 border border-blue-200/70 dark:border-slate-800 p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-8">
+        <div className="rounded-3xl bg-blue-50/70 dark:bg-slate-900 border border-blue-200/70 dark:border-slate-800 p-5 sm:p-10 grid lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+          <div className="lg:col-span-8 min-w-0">
             <div className="inline-flex items-center gap-2 text-xs font-semibold text-blue-700 dark:text-blue-400 mb-3">
-              <ShieldCheck className="w-4 h-4" />
+              <ShieldCheck className="w-4 h-4 shrink-0" />
               <span>About Swift Bank Demo</span>
             </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white break-words [overflow-wrap:anywhere]">
               Transparent Digital Banking Experience
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed break-words [overflow-wrap:anywhere]">
               {landing.aboutUsContent}
             </p>
           </div>
-          <div className="lg:col-span-4 flex lg:justify-end">
+          <div className="lg:col-span-4 min-w-0 flex lg:justify-end">
             <Link
               to="/signup"
-              className="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-xl bg-slate-900 dark:bg-blue-600 hover:bg-slate-800 dark:hover:bg-blue-700 text-white text-sm font-semibold transition-colors whitespace-nowrap"
+              className="w-full sm:w-auto max-w-full inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-xl bg-slate-900 dark:bg-blue-600 hover:bg-slate-800 dark:hover:bg-blue-700 text-white text-sm font-semibold transition-colors whitespace-nowrap"
             >
               Get Started Today
             </Link>
@@ -393,9 +393,9 @@ export default function LandingPage() {
                 <button
                   type="button"
                   onClick={() => setOpenFaq(isOpen ? null : idx)}
-                  className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 min-h-[52px]"
+                  className="w-full px-4 sm:px-5 py-4 text-left flex items-center justify-between gap-3 sm:gap-4 min-h-[52px]"
                 >
-                  <span className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white">
+                  <span className="min-w-0 flex-1 text-sm sm:text-base font-semibold text-slate-900 dark:text-white break-words [overflow-wrap:anywhere]">
                     {faq.question}
                   </span>
                   <ChevronDown
@@ -405,7 +405,7 @@ export default function LandingPage() {
                   />
                 </button>
                 {isOpen && (
-                  <div className="px-5 pb-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-3">
+                  <div className="px-4 sm:px-5 pb-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-3 break-words [overflow-wrap:anywhere]">
                     {faq.answer}
                   </div>
                 )}
@@ -417,7 +417,7 @@ export default function LandingPage() {
 
       {/* Privacy Notice Section */}
       <section id="privacy" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
-        <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+        <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed break-words">
           <strong className="text-slate-900 dark:text-white">Privacy Policy & Demo Notice:</strong>{' '}
           Swift Bank is a demonstration web application and is not a licensed bank or financial institution. Do not enter sensitive real-world banking passwords, real government IDs, or real payment card numbers.
         </div>
@@ -426,21 +426,21 @@ export default function LandingPage() {
       {/* Footer */}
       <footer className="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          <div>
+          <div className="min-w-0">
             <SwiftLogo size="md" />
-            <p className="mt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            <p className="mt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed break-words">
               Modern mobile-first digital banking demonstration platform. Not a licensed bank.
             </p>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white mb-3">
               Company
             </h3>
             <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
               {landing.companyLinks.map((link) => (
-                <li key={link.label}>
-                  <a href={link.target} className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                <li key={link.label} className="min-w-0">
+                  <a href={link.target} className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors break-words">
                     {link.label}
                   </a>
                 </li>
@@ -448,14 +448,14 @@ export default function LandingPage() {
             </ul>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white mb-3">
               Support
             </h3>
             <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
               {landing.supportLinks.map((link) => (
-                <li key={link.label}>
-                  <a href={link.target} className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                <li key={link.label} className="min-w-0">
+                  <a href={link.target} className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors break-words">
                     {link.label}
                   </a>
                 </li>
@@ -467,7 +467,7 @@ export default function LandingPage() {
             <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white mb-3">
               Contact
             </h3>
-            <div className="space-y-2 text-sm text-slate-600 dark:text-slate-400 break-words">
+            <div className="space-y-2 text-sm text-slate-600 dark:text-slate-400 break-words [overflow-wrap:anywhere]">
               <p>{landing.contactAddress}</p>
               <p>Phone: {landing.contactPhone}</p>
               <p className="break-all">Email: {landing.contactEmail}</p>
@@ -476,9 +476,9 @@ export default function LandingPage() {
         </div>
 
         <div className="border-t border-slate-200 dark:border-slate-800 py-5 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-            <span className="w-11 shrink-0" aria-hidden="true" />
-            <p className="text-center text-xs text-slate-500 dark:text-slate-400">
+          <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 sm:gap-4">
+            <span className="hidden sm:block w-11 shrink-0" aria-hidden="true" />
+            <p className="min-w-0 flex-1 text-left sm:text-center text-xs text-slate-500 dark:text-slate-400 break-words">
               © {new Date().getFullYear()} Swift Bank Demo. All demonstration rights reserved.
             </p>
             <Link

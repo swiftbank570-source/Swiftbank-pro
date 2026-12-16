@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   CreditCard,
   Globe,
+  ReceiptText,
   Send,
   Smartphone,
   Wallet,
@@ -17,10 +18,16 @@ import {
   serverTimestamp,
 } from 'firebase/firestore';
 import { AppShell } from '../components/AppShell';
+import { TransactionReceiptModal } from '../components/TransactionReceiptModal';
 import { useAuth } from '../context/AuthContext';
 import { formatCurrency, generateId, hashPin } from '../lib/crypto';
 import { db } from '../lib/firebase';
-import type { AccountLookup, SecurityReview, UserProfile } from '../types/banking';
+import type {
+  AccountLookup,
+  SecurityReview,
+  TransactionRecord,
+  UserProfile,
+} from '../types/banking';
 
 type IntlOption = 'wire' | 'crypto' | 'paypal' | 'wise' | 'cashapp' | 'other';
 
@@ -60,7 +67,10 @@ export default function TransferPage() {
     amount: number;
     recipient: string;
     reference: string;
+    isLocal: boolean;
+    receiptTx: TransactionRecord;
   } | null>(null);
+  const [receiptModalTx, setReceiptModalTx] = useState<TransactionRecord | null>(null);
 
   // Resolve local recipient automatically when 10 digits entered
   useEffect(() => {
@@ -342,10 +352,29 @@ export default function TransferPage() {
         });
       });
 
+      const resolvedRecipient =
+        tab === 'local' && recipientLookup ? recipientLookup.fullName : intlRecipientName.trim();
+      const resolvedSubtitle =
+        tab === 'local' && recipientLookup
+          ? `Account ${recipientLookup.accountNumber}`
+          : getIntlSummary().slice(0, 120);
+
       setSuccessInfo({
         amount: numericAmount,
-        recipient: tab === 'local' && recipientLookup ? recipientLookup.fullName : intlRecipientName.trim(),
+        recipient: resolvedRecipient,
         reference: transferId,
+        isLocal: tab === 'local',
+        receiptTx: {
+          id: senderTxId,
+          userId: user.uid,
+          type: 'transfer_out',
+          title: `Transfer to ${resolvedRecipient}`,
+          subtitle: resolvedSubtitle,
+          amount: numericAmount,
+          direction: 'debit',
+          status: tab === 'local' ? 'Successful' : 'Processing',
+          referenceId: transferId,
+        },
       });
       setAmount('');
       setNote('');
@@ -426,17 +455,27 @@ export default function TransferPage() {
         </div>
 
         {successInfo && (
-          <div className="rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 p-4 sm:p-5 flex items-start gap-3">
-            <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-            <div className="text-sm min-w-0 flex-1">
-              <p className="font-semibold text-emerald-900 dark:text-emerald-200">
-                {tab === 'local' ? 'Transfer Completed' : 'International Transfer Submitted'}
-              </p>
-              <p className="text-emerald-800 dark:text-emerald-300 mt-0.5 break-words">
-                {formatCurrency(successInfo.amount)} to {successInfo.recipient} (Ref:{' '}
-                <span className="font-mono-num break-all">{successInfo.reference}</span>)
-              </p>
+          <div className="rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-start gap-3 min-w-0">
+              <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+              <div className="text-sm min-w-0 flex-1">
+                <p className="font-semibold text-emerald-900 dark:text-emerald-200">
+                  {successInfo.isLocal ? 'Transfer Completed' : 'International Transfer Submitted'}
+                </p>
+                <p className="text-emerald-800 dark:text-emerald-300 mt-0.5 break-words">
+                  {formatCurrency(successInfo.amount)} to {successInfo.recipient} (Ref:{' '}
+                  <span className="font-mono-num break-all">{successInfo.reference}</span>)
+                </p>
+              </div>
             </div>
+            <button
+              type="button"
+              onClick={() => setReceiptModalTx(successInfo.receiptTx)}
+              className="min-h-[42px] px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0 self-start sm:self-center"
+            >
+              <ReceiptText className="w-4 h-4 shrink-0" />
+              <span>View Receipt</span>
+            </button>
           </div>
         )}
 
@@ -789,6 +828,11 @@ export default function TransferPage() {
           </button>
         </form>
       </div>
+
+      <TransactionReceiptModal
+        transaction={receiptModalTx}
+        onClose={() => setReceiptModalTx(null)}
+      />
     </AppShell>
   );
 }

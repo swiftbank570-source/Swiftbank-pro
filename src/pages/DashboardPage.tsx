@@ -12,6 +12,7 @@ import {
   EyeOff,
   Headphones,
   PlusCircle,
+  ReceiptText,
   ShieldAlert,
   ShieldCheck,
   TrendingDown,
@@ -25,31 +26,13 @@ import {
   where,
 } from 'firebase/firestore';
 import { AppShell } from '../components/AppShell';
+import { TransactionReceiptModal } from '../components/TransactionReceiptModal';
+import { TransactionStatusBadge } from '../components/TransactionStatusBadge';
 import { useAuth } from '../context/AuthContext';
 import { useChatWidget } from '../context/ChatContext';
 import { formatCurrency, formatTimestamp, sortByCreatedDesc } from '../lib/crypto';
 import { db } from '../lib/firebase';
-import { type TransactionRecord, type TxStatus, type VirtualCard } from '../types/banking';
-
-function StatusBadge({ status }: { status: TxStatus }) {
-  const styles: Record<TxStatus, string> = {
-    Successful:
-      'text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-900',
-    Pending:
-      'text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-900',
-    Processing:
-      'text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 border-blue-200 dark:border-blue-900',
-    Failed:
-      'text-red-700 dark:text-red-400 bg-red-50 dark:bg-red-950/50 border-red-200 dark:border-red-900',
-  };
-  return (
-    <span
-      className={`inline-block text-[11px] font-semibold px-2 py-0.5 rounded-md border ${styles[status]}`}
-    >
-      {status}
-    </span>
-  );
-}
+import { type TransactionRecord, type VirtualCard } from '../types/banking';
 
 export default function DashboardPage() {
   const { user, profile, authReady } = useAuth();
@@ -60,6 +43,7 @@ export default function DashboardPage() {
   const [cards, setCards] = useState<VirtualCard[]>([]);
   const [loadingTx, setLoadingTx] = useState(true);
   const [activityFilter, setActivityFilter] = useState<'all' | 'credit' | 'debit'>('all');
+  const [selectedTx, setSelectedTx] = useState<TransactionRecord | null>(null);
 
   useEffect(() => {
     if (!authReady || !user) return;
@@ -421,9 +405,11 @@ export default function DashboardPage() {
               {visibleTransactions.map((tx) => {
                 const isCredit = tx.direction === 'credit';
                 return (
-                  <div
+                  <button
                     key={tx.id}
-                    className="px-4 sm:px-6 py-4 flex items-center justify-between gap-3 sm:gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
+                    type="button"
+                    onClick={() => setSelectedTx(tx)}
+                    className="w-full text-left px-4 sm:px-6 py-4 flex items-center justify-between gap-3 sm:gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600"
                   >
                     <div className="flex items-center gap-3 min-w-0 flex-1">
                       <div
@@ -450,28 +436,36 @@ export default function DashboardPage() {
                       </div>
                     </div>
 
-                    <div className="text-right shrink-0">
-                      <p
-                        className={`text-sm font-semibold font-mono-num ${
-                          isCredit
-                            ? 'text-emerald-600 dark:text-emerald-400'
-                            : 'text-slate-900 dark:text-white'
-                        }`}
-                      >
-                        {isCredit ? '+' : '-'}
-                        {hideBalance ? '••••' : formatCurrency(tx.amount)}
-                      </p>
-                      <div className="mt-1">
-                        <StatusBadge status={tx.status} />
+                    <div className="flex items-center gap-2.5 shrink-0">
+                      <div className="text-right">
+                        <p
+                          className={`text-sm font-semibold font-mono-num ${
+                            isCredit
+                              ? 'text-emerald-600 dark:text-emerald-400'
+                              : 'text-slate-900 dark:text-white'
+                          }`}
+                        >
+                          {isCredit ? '+' : '-'}
+                          {hideBalance ? '••••' : formatCurrency(tx.amount)}
+                        </p>
+                        <div className="mt-0.5 flex justify-end">
+                          <TransactionStatusBadge status={tx.status} compact />
+                        </div>
                       </div>
+                      <ReceiptText className="w-4 h-4 text-slate-400 shrink-0 hidden sm:block" />
                     </div>
-                  </div>
+                  </button>
                 );
               })}
             </div>
           )}
         </section>
       </div>
+
+      <TransactionReceiptModal
+        transaction={selectedTx}
+        onClose={() => setSelectedTx(null)}
+      />
     </AppShell>
   );
 }

@@ -8,6 +8,7 @@ import {
   Coins,
   Copy,
   CreditCard,
+  ReceiptText,
   Upload,
 } from 'lucide-react';
 import {
@@ -15,13 +16,14 @@ import {
   doc,
   limit,
   onSnapshot,
-  orderBy,
   query,
   serverTimestamp,
   where,
   writeBatch,
 } from 'firebase/firestore';
 import { AppShell } from '../components/AppShell';
+import { TransactionReceiptModal } from '../components/TransactionReceiptModal';
+import { TransactionStatusBadge } from '../components/TransactionStatusBadge';
 import { useAuth } from '../context/AuthContext';
 import { useSettings } from '../context/SettingsContext';
 import { uploadToCloudinary } from '../lib/cloudinary';
@@ -31,6 +33,7 @@ import {
   OperationType,
   type DepositMethodKey,
   type DepositRecord,
+  type TransactionRecord,
 } from '../types/banking';
 
 const PRESET_AMOUNTS = [100, 500, 1000, 5000, 10000];
@@ -57,6 +60,8 @@ export default function TopUpPage() {
   const [copiedField, setCopiedField] = useState('');
 
   const [myDeposits, setMyDeposits] = useState<DepositRecord[]>([]);
+  const [submittedReceiptTx, setSubmittedReceiptTx] = useState<TransactionRecord | null>(null);
+  const [selectedReceiptTx, setSelectedReceiptTx] = useState<TransactionRecord | null>(null);
 
   useEffect(() => {
     if (!authReady || !user) return;
@@ -231,6 +236,17 @@ export default function TopUpPage() {
       });
 
       await batch.commit();
+      setSubmittedReceiptTx({
+        id: txId,
+        userId: user.uid,
+        type: 'deposit',
+        title: safeTxTitle,
+        subtitle: safeTxSubtitle,
+        amount: numericAmount,
+        direction: 'credit',
+        status: 'Pending',
+        referenceId: depositId,
+      });
       setTxHash('');
       setReceiptFile(null);
       setReceiptPreview('');
@@ -668,13 +684,25 @@ export default function TopUpPage() {
             <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto">
               Your deposit request has been received with status <strong>Pending</strong>. Only verified payments are added to your available balance.
             </p>
-            <button
-              type="button"
-              onClick={() => setStep('select')}
-              className="min-h-[44px] px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors"
-            >
-              Make Another Deposit
-            </button>
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+              {submittedReceiptTx && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedReceiptTx(submittedReceiptTx)}
+                  className="min-h-[44px] px-5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors"
+                >
+                  <ReceiptText className="w-4 h-4" />
+                  <span>View Receipt</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setStep('select')}
+                className="min-h-[44px] px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors"
+              >
+                Make Another Deposit
+              </button>
+            </div>
           </div>
         )}
 
@@ -691,30 +719,57 @@ export default function TopUpPage() {
             </p>
           ) : (
             <div className="divide-y divide-slate-100 dark:divide-slate-800">
-              {myDeposits.map((dep) => (
-                <div key={dep.id} className="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3">
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-semibold text-slate-900 dark:text-white truncate">
-                      {methodLabels[dep.method]}
-                    </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
-                      {formatTimestamp(dep.createdAt)}
-                    </p>
-                  </div>
-                  <div className="text-right shrink-0">
-                    <p className="text-sm font-semibold font-mono-num">
-                      {formatCurrency(dep.amount)}
-                    </p>
-                    <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                      {dep.status}
-                    </p>
-                  </div>
-                </div>
-              ))}
+              {myDeposits.map((dep) => {
+                const receiptTx: TransactionRecord = {
+                  id: `dep_${dep.id}`,
+                  userId: dep.userId,
+                  type: 'deposit',
+                  title: `Deposit via ${methodLabels[dep.method]}`,
+                  subtitle: dep.txHash ? `Ref: ${dep.txHash.slice(0, 24)}` : 'Deposit request',
+                  amount: dep.amount,
+                  direction: 'credit',
+                  status: dep.status,
+                  referenceId: dep.id,
+                  createdAt: dep.createdAt,
+                };
+                return (
+                  <button
+                    key={dep.id}
+                    type="button"
+                    onClick={() => setSelectedReceiptTx(receiptTx)}
+                    className="w-full text-left px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-semibold text-slate-900 dark:text-white truncate">
+                        {methodLabels[dep.method]}
+                      </p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                        {formatTimestamp(dep.createdAt)}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2.5 shrink-0">
+                      <div className="text-right">
+                        <p className="text-sm font-semibold font-mono-num text-emerald-600 dark:text-emerald-400">
+                          +{formatCurrency(dep.amount)}
+                        </p>
+                        <div className="mt-0.5 flex justify-end">
+                          <TransactionStatusBadge status={dep.status} compact />
+                        </div>
+                      </div>
+                      <ReceiptText className="w-4 h-4 text-slate-400 shrink-0" />
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           )}
         </section>
       </div>
+
+      <TransactionReceiptModal
+        transaction={selectedReceiptTx}
+        onClose={() => setSelectedReceiptTx(null)}
+      />
     </AppShell>
   );
 }

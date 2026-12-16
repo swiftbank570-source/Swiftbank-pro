@@ -1,64 +1,67 @@
-import { auth } from './firebase';
-
 export type CloudinaryFolder = 'receipts' | 'avatars' | 'qr_codes' | 'branding';
 
-export async function uploadToCloudinary(file: File, folder: CloudinaryFolder): Promise<string> {
-  const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml'];
-  if (!allowedTypes.includes(file.type)) {
+export async function uploadToCloudinary(
+  file: File,
+  _folder?: CloudinaryFolder,
+): Promise<string> {
+  const allowedTypes = new Set([
+    'image/jpeg',
+    'image/jpg',
+    'image/png',
+    'image/webp',
+    'image/gif',
+    'image/svg+xml',
+  ]);
+  const ext = file.name.split('.').pop()?.toLowerCase() || '';
+  const allowedExts = new Set(['jpg', 'jpeg', 'png', 'webp', 'gif', 'svg']);
+
+  if (
+    (file.type && !allowedTypes.has(file.type.toLowerCase())) ||
+    (!file.type && !allowedExts.has(ext))
+  ) {
     throw new Error('Please upload a valid image file (JPG, PNG, WEBP, GIF, or SVG).');
   }
   if (file.size > 5 * 1024 * 1024) {
     throw new Error('Image must be 5 MB or smaller.');
   }
 
-  const currentUser = auth.currentUser;
-  if (!currentUser) {
-    throw new Error('You must be signed in to upload images.');
-  }
-
-  const token = await currentUser.getIdToken();
-  const apiBase = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
-  const sigRes = await fetch(`${apiBase}/api/cloudinary/signature`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${token}`,
-    },
-    body: JSON.stringify({ folder }),
-  });
-
-  const contentType = sigRes.headers.get('content-type') || '';
-  if (!contentType.includes('application/json')) {
+  const cloudName = (import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || '').trim();
+  if (!cloudName) {
     throw new Error(
-      'Image upload requires the backend server (/api/cloudinary/signature). On static GitHub Pages, configure VITE_API_BASE_URL or use Vercel.',
+      'Cloudinary is not configured yet. Please set VITE_CLOUDINARY_CLOUD_NAME in your environment variables.',
     );
   }
 
-  const sigData = await sigRes.json();
-  if (!sigRes.ok || !sigData.configured) {
-    throw new Error(
-      sigData.error || 'Cloudinary upload service is not configured yet. Please check Secrets.',
-    );
-  }
+  const uploadPreset =
+    (import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET || 'swiftbank').trim() || 'swiftbank';
 
   const formData = new FormData();
   formData.append('file', file);
-  formData.append('api_key', sigData.apiKey);
-  formData.append('timestamp', String(sigData.timestamp));
-  formData.append('signature', sigData.signature);
-  formData.append('folder', sigData.folder);
+  formData.append('upload_preset', uploadPreset);
 
   const uploadRes = await fetch(
-    `https://api.cloudinary.com/v1_1/${encodeURIComponent(sigData.cloudName)}/image/upload`,
+    `https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/image/upload`,
     {
       method: 'POST',
       body: formData,
     },
   );
 
-  const uploadData = await uploadRes.json();
-  if (!uploadRes.ok || !uploadData.secure_url) {
-    throw new Error(uploadData?.error?.message || 'Image upload failed. Please try again.');
+  let uploadData: { secure_url?: string; error?: { message?: string } } | null = null;
+  try {
+    uploadData = (await uploadRes.json()) as {
+      secure_url?: string;
+      error?: { message?: string };
+    };
+  } catch {
+    // Ignore non-JSON error responses
+  }
+
+  if (!uploadRes.ok || !uploadData?.secure_url) {
+    throw new Error(
+      uploadData?.error?.message ||
+        'Image upload failed. Please check your Cloudinary cloud name and unsigned upload preset.',
+    );
   }
 
   return String(uploadData.secure_url);

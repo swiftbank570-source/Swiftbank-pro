@@ -41,6 +41,7 @@ export default function ProfilePage() {
 
   const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file || !user) return;
     setError('');
     setMessage('');
@@ -49,7 +50,7 @@ export default function ProfilePage() {
     try {
       const secureUrl = await uploadToCloudinary(file, 'avatars');
       await updateDoc(doc(db, 'users', user.uid), {
-        avatarUrl: secureUrl,
+        avatarUrl: secureUrl.slice(0, 500),
         updatedAt: serverTimestamp(),
       });
       setMessage('Profile picture updated.');

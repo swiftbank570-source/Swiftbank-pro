@@ -121,6 +121,7 @@ export default function AdminLandingPage() {
                   className="sr-only"
                   onChange={(e) => {
                     const f = e.target.files?.[0];
+                    e.target.value = '';
                     if (f) void handleUploadAsset(f, 'logo');
                   }}
                 />
@@ -146,6 +147,7 @@ export default function AdminLandingPage() {
                   className="sr-only"
                   onChange={(e) => {
                     const f = e.target.files?.[0];
+                    e.target.value = '';
                     if (f) void handleUploadAsset(f, 'favicon');
                   }}
                 />

@@ -2,9 +2,10 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), '');
   const basePath = process.env.VITE_BASE_PATH || '/';
   const normalizedBase =
     basePath === './' || basePath.endsWith('/') ? basePath : `${basePath}/`;
@@ -13,8 +14,19 @@ export default defineConfig(() => {
       ? null
       : normalizedBase.split('/').filter(Boolean).length;
 
+  const fallbackCloudName = !env.VITE_CLOUDINARY_CLOUD_NAME && env.CLOUDINARY_CLOUD_NAME
+    ? env.CLOUDINARY_CLOUD_NAME.trim()
+    : '';
+
   return {
     base: normalizedBase,
+    ...(fallbackCloudName
+      ? {
+          define: {
+            'import.meta.env.VITE_CLOUDINARY_CLOUD_NAME': JSON.stringify(fallbackCloudName),
+          },
+        }
+      : {}),
     plugins: [
       react(),
       tailwindcss(),

@@ -22,15 +22,14 @@ export default function AdminSettingsPage() {
   const [admins, setAdmins] = useState<AdminEntry[]>([]);
   const [newUid, setNewUid] = useState('');
   const [newEmail, setNewEmail] = useState('');
-  const [cloudinaryReady, setCloudinaryReady] = useState<boolean | null>(null);
+  const cloudinaryCloudName = (import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || '').trim();
+  const cloudinaryPreset =
+    (import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET || 'swiftbank').trim() || 'swiftbank';
+  const cloudinaryReady = Boolean(cloudinaryCloudName);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
 
   useEffect(() => {
-    fetch('/api/health')
-      .then((r) => r.json())
-      .then((d) => setCloudinaryReady(Boolean(d.cloudinaryConfigured)))
-      .catch(() => setCloudinaryReady(false));
 
     const unsub = onSnapshot(
       collection(db, 'admins'),
@@ -101,11 +100,9 @@ export default function AdminSettingsPage() {
                 cloudinaryReady ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'
               }`}
             >
-              {cloudinaryReady === null
-                ? 'Checking...'
-                : cloudinaryReady
-                  ? 'Configured'
-                  : 'Needs Secrets (CLOUDINARY_*)'}
+              {cloudinaryReady
+                ? `Configured (${cloudinaryPreset})`
+                : 'Needs VITE_CLOUDINARY_CLOUD_NAME'}
             </span>
           </div>
         </section>

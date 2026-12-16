@@ -118,6 +118,7 @@ export default function AdminDepositSettingsPage() {
                 className="sr-only"
                 onChange={(e) => {
                   const f = e.target.files?.[0];
+                  e.target.value = '';
                   if (f) void handleQrUpload(f, key);
                 }}
               />

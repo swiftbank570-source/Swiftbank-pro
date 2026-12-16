@@ -175,7 +175,7 @@ export default function LandingPage() {
             className="lg:col-span-6 min-w-0 flex flex-col justify-center"
           >
             <p className="text-xs font-medium text-blue-700 dark:text-blue-400 mb-3 break-words">
-              Interactive Digital Banking Demo · Non-Licensed Simulation
+              Personal Checking · Instant Transfers · Virtual Cards
             </p>
             <h1 className="font-display font-bold tracking-tight text-slate-900 dark:text-white text-[clamp(1.75rem,7vw,3.75rem)] leading-[1.1] text-balance break-words [overflow-wrap:anywhere]">
               {landing.heroHeading}
@@ -231,7 +231,7 @@ export default function LandingPage() {
                   </p>
                 </div>
                 <span className="text-xs font-mono-num text-slate-200 bg-black/40 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-white/10 shrink-0">
-                  Demo Environment
+                  24/7 Digital Access
                 </span>
               </div>
             </div>
@@ -345,16 +345,16 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* About Us & Demo Notice */}
+      {/* About Us */}
       <section id="about" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-slate-200 dark:border-slate-800">
         <div className="rounded-3xl bg-blue-50/70 dark:bg-slate-900 border border-blue-200/70 dark:border-slate-800 p-5 sm:p-10 grid lg:grid-cols-12 gap-6 sm:gap-8 items-center">
           <div className="lg:col-span-8 min-w-0">
             <div className="inline-flex items-center gap-2 text-xs font-semibold text-blue-700 dark:text-blue-400 mb-3">
               <ShieldCheck className="w-4 h-4 shrink-0" />
-              <span>About Swift Bank Demo</span>
+              <span>About Swift Bank</span>
             </div>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white break-words [overflow-wrap:anywhere]">
-              Transparent Digital Banking Experience
+              Modern Digital Banking Built Around You
             </h2>
             <p className="mt-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed break-words [overflow-wrap:anywhere]">
               {landing.aboutUsContent}
@@ -378,7 +378,7 @@ export default function LandingPage() {
             Frequently Asked Questions
           </h2>
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-            Clear answers about how this Swift Bank demonstration works.
+            Clear answers about Swift Bank accounts, transfers, and virtual cards.
           </p>
         </div>
 
@@ -415,11 +415,11 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Privacy Notice Section */}
+      {/* Privacy & Security Section */}
       <section id="privacy" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
         <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed break-words">
-          <strong className="text-slate-900 dark:text-white">Privacy Policy & Demo Notice:</strong>{' '}
-          Swift Bank is a demonstration web application and is not a licensed bank or financial institution. Do not enter sensitive real-world banking passwords, real government IDs, or real payment card numbers.
+          <strong className="text-slate-900 dark:text-white">Privacy & Security Policy:</strong>{' '}
+          Swift Bank protects your account access with encrypted authentication, four-digit transaction PIN confirmation, and dedicated security review controls on transfers. Review your account activity anytime and reach out to our 24/7 support desk if you ever notice unfamiliar activity.
         </div>
       </section>
 
@@ -429,7 +429,7 @@ export default function LandingPage() {
           <div className="min-w-0">
             <SwiftLogo size="md" />
             <p className="mt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed break-words">
-              Modern mobile-first digital banking demonstration platform. Not a licensed bank.
+              Modern mobile-first digital banking for everyday accounts, transfers, and virtual cards.
             </p>
           </div>
 
@@ -479,7 +479,7 @@ export default function LandingPage() {
           <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 sm:gap-4">
             <span className="hidden sm:block w-11 shrink-0" aria-hidden="true" />
             <p className="min-w-0 flex-1 text-left sm:text-center text-xs text-slate-500 dark:text-slate-400 break-words">
-              © {new Date().getFullYear()} Swift Bank Demo. All demonstration rights reserved.
+              © {new Date().getFullYear()} Swift Bank. All rights reserved.
             </p>
             <Link
               to="/admin/login"

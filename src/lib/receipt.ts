@@ -189,7 +189,7 @@ export function buildReceiptText(
     '--------------------------------',
     landing?.contactAddress || '1251 Avenue of the Americas, New York, NY 10020-1104',
     `Support: ${landing?.contactEmail || 'support@xyz.com'}`,
-    'Demo Banking Receipt',
+    'Electronic Transaction Receipt',
   ];
   return lines.join('\n');
 }
@@ -534,7 +534,7 @@ export async function downloadReceiptPng(
   ctx.textAlign = 'right';
   ctx.fillStyle = '#64748B';
   ctx.font = '500 16px system-ui, -apple-system, sans-serif';
-  ctx.fillText('Demo Banking Receipt', cardX + cardW - innerPad, barY + 24);
+  ctx.fillText('Electronic Receipt', cardX + cardW - innerPad, barY + 24);
   ctx.textAlign = 'left';
 
   ctx.restore();

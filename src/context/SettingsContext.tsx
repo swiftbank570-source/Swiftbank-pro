@@ -26,10 +26,33 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
       (snap) => {
         if (snap.exists()) {
           const data = snap.data() as Partial<LandingSettings>;
+          const rawAbout = (data.aboutUsContent || '').trim();
+          const hasLegacyDemoAbout =
+            !rawAbout ||
+            rawAbout.includes('interactive online banking demonstration platform') ||
+            rawAbout.includes('This demo does not represent a licensed financial institution');
+
+          const rawFaqs =
+            Array.isArray(data.faqs) && data.faqs.length > 0
+              ? data.faqs
+              : DEFAULT_LANDING_SETTINGS.faqs;
+          const cleanedFaqs = rawFaqs.map((faq) => {
+            if (
+              faq.question.trim() === 'Is Swift Bank a real licensed bank?' ||
+              faq.answer.includes('simulated for demonstration purposes only')
+            ) {
+              return DEFAULT_LANDING_SETTINGS.faqs[0];
+            }
+            return faq;
+          });
+
           setLanding({
             ...DEFAULT_LANDING_SETTINGS,
             ...data,
-            faqs: Array.isArray(data.faqs) && data.faqs.length > 0 ? data.faqs : DEFAULT_LANDING_SETTINGS.faqs,
+            aboutUsContent: hasLegacyDemoAbout
+              ? DEFAULT_LANDING_SETTINGS.aboutUsContent
+              : rawAbout,
+            faqs: cleanedFaqs,
             companyLinks:
               Array.isArray(data.companyLinks) && data.companyLinks.length > 0
                 ? data.companyLinks

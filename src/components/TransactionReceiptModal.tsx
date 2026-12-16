@@ -203,7 +203,7 @@ export function TransactionReceiptModal({
                 <span>Verified Record</span>
               </div>
               <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">
-                {landing.contactEmail || 'support@xyz.com'} · Demo Receipt
+                {landing.contactEmail || 'support@xyz.com'} · Electronic Receipt
               </p>
             </div>
 

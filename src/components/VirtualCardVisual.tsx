@@ -74,7 +74,7 @@ export function VirtualCardVisual({ card, flipped = false }: VirtualCardVisualPr
             </div>
 
             <p className="text-[10px] sm:text-[11px] text-slate-300 leading-snug">
-              Simulated virtual card for Swift Bank demonstration. Full credentials and security codes are protected.
+              Virtual card issued for Swift Bank account holders. Full card credentials and security codes are protected.
             </p>
           </div>
 

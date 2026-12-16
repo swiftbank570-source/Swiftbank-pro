@@ -44,7 +44,7 @@ export const DEFAULT_LANDING_SETTINGS: LandingSettings = {
   heroDescription:
     'Manage your money, fund your account, make transfers and access your banking services from one place.',
   aboutUsContent:
-    'Swift Bank is an interactive online banking demonstration platform built to showcase modern personal finance tools, virtual card management, transparent transfer workflows, and responsive 24/7 customer support. This demo does not represent a licensed financial institution or provide real banking services.',
+    'Swift Bank brings together everyday checking, fast local and international transfers, virtual card controls, and responsive 24/7 customer support in one streamlined mobile-first platform.',
   contactAddress: '1251 Avenue of the Americas, New York, NY 10020-1104',
   contactPhone: '929 126 0000',
   contactEmail: 'support@xyz.com',
@@ -59,9 +59,9 @@ export const DEFAULT_LANDING_SETTINGS: LandingSettings = {
   ],
   faqs: [
     {
-      question: 'Is Swift Bank a real licensed bank?',
+      question: 'How do I open a Swift Bank account?',
       answer:
-        'No. Swift Bank is an interactive digital banking demonstration app. All account balances, deposits, and virtual cards are simulated for demonstration purposes only.',
+        'Select Open Account, sign up with Google or your email address, complete your profile details, and create your four-digit transaction PIN to access your dashboard.',
     },
     {
       question: 'How long does account funding take?',
@@ -85,7 +85,7 @@ export const DEFAULT_DEPOSIT_SETTINGS: DepositMethodsSettings = {
   bankTransfer: {
     enabled: true,
     bankName: 'Configure in Admin Deposit Settings',
-    accountName: 'Swift Bank Demo Treasury',
+    accountName: 'Swift Bank Treasury',
     accountNumber: 'Not configured yet',
     routingNumber: 'Not configured yet',
     swiftCode: 'Not configured yet',

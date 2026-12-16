@@ -115,8 +115,8 @@ export default function TransactionsPage() {
               {filtered.map((tx) => {
                 const isCredit = tx.direction === 'credit';
                 return (
-                  <div key={tx.id} className="px-5 py-4 flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-3.5 min-w-0">
+                  <div key={tx.id} className="px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0 flex-1">
                       <div
                         className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
                           isCredit

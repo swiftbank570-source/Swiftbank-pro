@@ -79,12 +79,17 @@ export default function LandingPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-100 dark:bg-[#070b14] text-slate-900 dark:text-slate-100">
+    <div className="min-h-screen overflow-x-clip bg-slate-100 dark:bg-[#070b14] text-slate-900 dark:text-slate-100">
       {/* Top Bar (Strict 3-zone layout) */}
       <header className="sticky top-0 z-30 bg-slate-100/90 dark:bg-[#070b14]/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+        <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-8">
           <Link to="/" className="whitespace-nowrap shrink-0">
-            <SwiftLogo size="md" />
+            <span className="sm:hidden">
+              <SwiftLogo size="sm" />
+            </span>
+            <span className="hidden sm:inline-flex">
+              <SwiftLogo size="md" />
+            </span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
@@ -102,7 +107,7 @@ export default function LandingPage() {
             </a>
           </nav>
 
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={toggleTheme}
@@ -115,14 +120,14 @@ export default function LandingPage() {
             {user && profile ? (
               <Link
                 to="/dashboard"
-                className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium transition-colors whitespace-nowrap shrink-0"
+                className="px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0"
               >
-                Open Dashboard
+                Dashboard
               </Link>
             ) : (
               <Link
                 to="/signup"
-                className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium transition-colors whitespace-nowrap shrink-0"
+                className="px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0"
               >
                 Open Account
               </Link>
@@ -161,41 +166,41 @@ export default function LandingPage() {
       </header>
 
       {/* Hero Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 lg:pt-16 lg:pb-20">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pt-10 sm:pb-14 lg:pt-16 lg:pb-20">
+        <div className="grid lg:grid-cols-12 gap-7 lg:gap-12 items-stretch">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 flex flex-col justify-center"
+            className="lg:col-span-6 min-w-0 flex flex-col justify-center"
           >
             <p className="text-xs font-medium text-blue-700 dark:text-blue-400 mb-3">
               Interactive Digital Banking Demo · Non-Licensed Simulation
             </p>
-            <h1 className="font-display font-bold tracking-tight text-slate-900 dark:text-white text-[clamp(2.25rem,4vw,3.75rem)] leading-[1.08] text-balance">
+            <h1 className="font-display font-bold tracking-tight text-slate-900 dark:text-white text-[clamp(1.85rem,7vw,3.75rem)] leading-[1.08] text-balance break-words">
               {landing.heroHeading}
             </h1>
-            <p className="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
+            <p className="mt-4 sm:mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
               {landing.heroDescription}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
               <Link
                 to={user && profile ? '/dashboard' : '/signup'}
-                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-sm transition-colors whitespace-nowrap"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-sm transition-colors whitespace-nowrap"
               >
                 <span>Open Account</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/login"
-                className="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-blue-50 dark:hover:bg-slate-800 text-slate-900 dark:text-white font-semibold text-sm transition-colors whitespace-nowrap"
+                className="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-blue-50 dark:hover:bg-slate-800 text-slate-900 dark:text-white font-semibold text-sm transition-colors whitespace-nowrap"
               >
                 Login
               </Link>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-500 dark:text-slate-400">
+            <div className="mt-7 sm:mt-8 pt-5 sm:pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-2 text-xs text-slate-500 dark:text-slate-400">
               <span>4-Digit PIN Protection</span>
               <span aria-hidden="true">·</span>
               <span>25+ Supported Countries</span>
@@ -208,9 +213,9 @@ export default function LandingPage() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6"
+            className="lg:col-span-6 min-w-0"
           >
-            <div className="relative h-72 sm:h-96 lg:h-full min-h-[340px] rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900">
+            <div className="relative h-64 sm:h-96 lg:h-full min-h-[260px] sm:min-h-[340px] rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900">
               <img
                 src={HERO_IMAGE_URL}
                 alt="Swift Bank modern financial lounge"
@@ -458,14 +463,14 @@ export default function LandingPage() {
             </ul>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white mb-3">
               Contact
             </h3>
-            <div className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+            <div className="space-y-2 text-sm text-slate-600 dark:text-slate-400 break-words">
               <p>{landing.contactAddress}</p>
               <p>Phone: {landing.contactPhone}</p>
-              <p>Email: {landing.contactEmail}</p>
+              <p className="break-all">Email: {landing.contactEmail}</p>
             </div>
           </div>
         </div>

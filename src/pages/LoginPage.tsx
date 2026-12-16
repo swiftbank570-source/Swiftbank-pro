@@ -98,12 +98,12 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 dark:bg-[#070b14] text-slate-900 dark:text-slate-100 flex flex-col">
-      <header className="px-4 sm:px-8 h-16 flex items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md">
-        <Link to="/">
+    <div className="min-h-screen overflow-x-clip bg-slate-100 dark:bg-[#070b14] text-slate-900 dark:text-slate-100 flex flex-col">
+      <header className="px-4 sm:px-8 h-16 flex items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md">
+        <Link to="/" className="shrink-0">
           <SwiftLogo size="sm" />
         </Link>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
           <button
             type="button"
             onClick={toggleTheme}
@@ -114,7 +114,7 @@ export default function LoginPage() {
           </button>
           <Link
             to="/signup"
-            className="text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap"
+            className="text-xs sm:text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap"
           >
             Open Account
           </Link>
@@ -122,7 +122,7 @@ export default function LoginPage() {
       </header>
 
       <main className="flex-1 flex items-center justify-center p-4 sm:p-6">
-        <div className="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <div className="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-8 shadow-sm min-w-0">
           <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
             {resetMode ? 'Reset Your Password' : 'Welcome back'}
           </h1>

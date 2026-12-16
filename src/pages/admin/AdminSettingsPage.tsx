@@ -88,13 +88,13 @@ export default function AdminSettingsPage() {
         )}
 
         {/* Service Readiness */}
-        <section className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-3">
+        <section className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-3">
           <h2 className="font-display text-base font-semibold">Platform Configuration</h2>
-          <div className="flex items-center justify-between text-sm py-2 border-b border-slate-100 dark:border-slate-800">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-sm py-2 border-b border-slate-100 dark:border-slate-800">
             <span className="text-slate-600 dark:text-slate-400">Primary Administrator</span>
-            <span className="font-mono-num font-medium">{ADMIN_EMAIL}</span>
+            <span className="font-mono-num font-medium break-all">{ADMIN_EMAIL}</span>
           </div>
-          <div className="flex items-center justify-between text-sm py-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-sm py-2">
             <span className="text-slate-600 dark:text-slate-400">Cloudinary Image Uploads</span>
             <span
               className={`font-semibold ${
@@ -111,7 +111,7 @@ export default function AdminSettingsPage() {
         </section>
 
         {/* Additional Admins */}
-        <section className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+        <section className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-4">
           <h2 className="font-display text-base font-semibold">Additional Administrators</h2>
           <p className="text-xs text-slate-500">
             Add Firebase User UIDs to grant administrator console access.
@@ -124,7 +124,7 @@ export default function AdminSettingsPage() {
               value={newUid}
               onChange={(e) => setNewUid(e.target.value)}
               placeholder="Firebase UID"
-              className="sm:col-span-5 min-h-[42px] px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono-num"
+              className="w-full min-w-0 sm:col-span-5 min-h-[42px] px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono-num"
             />
             <input
               type="email"
@@ -132,11 +132,11 @@ export default function AdminSettingsPage() {
               value={newEmail}
               onChange={(e) => setNewEmail(e.target.value)}
               placeholder="Admin email"
-              className="sm:col-span-5 min-h-[42px] px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"
+              className="w-full min-w-0 sm:col-span-5 min-h-[42px] px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"
             />
             <button
               type="submit"
-              className="sm:col-span-2 min-h-[42px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center justify-center gap-1"
+              className="w-full sm:col-span-2 min-h-[42px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center justify-center gap-1"
             >
               <Plus className="w-4 h-4" />
               <span>Add</span>
@@ -146,15 +146,15 @@ export default function AdminSettingsPage() {
           {admins.length > 0 && (
             <div className="divide-y divide-slate-100 dark:divide-slate-800 pt-2">
               {admins.map((a) => (
-                <div key={a.uid} className="py-3 flex items-center justify-between gap-4 text-sm">
-                  <div>
-                    <p className="font-semibold">{a.email}</p>
-                    <p className="text-xs font-mono-num text-slate-500">{a.uid}</p>
+                <div key={a.uid} className="py-3 flex items-center justify-between gap-3 text-sm">
+                  <div className="min-w-0 flex-1">
+                    <p className="font-semibold truncate">{a.email}</p>
+                    <p className="text-xs font-mono-num text-slate-500 break-all">{a.uid}</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => void handleRemoveAdmin(a.uid)}
-                    className="p-2 rounded-lg text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40"
+                    className="shrink-0 p-2 rounded-lg text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>

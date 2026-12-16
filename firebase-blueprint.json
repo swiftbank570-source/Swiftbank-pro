@@ -58,7 +58,7 @@
         "amount": { "type": "number" },
         "method": { "type": "string", "enum": ["bank_transfer", "card", "btc", "usdt_trc20", "usdt_erc20", "usdt_bep20"] },
         "txHash": { "type": "string", "maxLength": 200 },
-        "receiptUrl": { "type": "string", "maxLength": 500 },
+        "receiptUrl": { "type": "string", "maxLength": 1000 },
         "status": { "type": "string", "enum": ["Pending", "Processing", "Successful", "Failed"] },
         "adminNote": { "type": "string", "maxLength": 300 },
         "createdAt": { "type": "string", "format": "date-time" },

@@ -159,22 +159,22 @@ export default function DashboardPage() {
         {/* Executive Banking Overview Grid */}
         <section className="grid lg:grid-cols-12 gap-5 items-stretch">
           {/* Primary Checking Account Card */}
-          <div className="lg:col-span-7 rounded-3xl bg-gradient-to-br from-[#0b1324] via-[#111c33] to-[#172554] text-white p-6 sm:p-7 border border-slate-800 shadow-lg flex flex-col justify-between relative overflow-hidden">
+          <div className="lg:col-span-7 min-w-0 rounded-3xl bg-gradient-to-br from-[#0b1324] via-[#111c33] to-[#172554] text-white p-5 sm:p-7 border border-slate-800 shadow-lg flex flex-col justify-between relative overflow-hidden">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-blue-500/10 blur-2xl"
             />
 
-            <div className="relative">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
+            <div className="relative min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+                <div className="min-w-0">
                   <p className="text-xs font-medium text-blue-300">
                     Swift Everyday Checking · USD
                   </p>
                   <p className="text-xs text-slate-400 mt-0.5">Available Balance</p>
                 </div>
 
-                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 border border-white/10 text-xs font-semibold">
+                <div className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/10 border border-white/10 text-xs font-semibold shrink-0">
                   {statusLabel === 'Active' ? (
                     <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
                   ) : (
@@ -184,8 +184,8 @@ export default function DashboardPage() {
                 </div>
               </div>
 
-              <div className="mt-3 flex items-center gap-3">
-                <h1 className="font-display text-3xl sm:text-4xl font-bold font-mono-num tracking-tight">
+              <div className="mt-3 flex items-center gap-2.5 sm:gap-3 min-w-0">
+                <h1 className="font-display text-2xl sm:text-4xl font-bold font-mono-num tracking-tight truncate min-w-0">
                   {hideBalance ? '••••••••' : formatCurrency(profile?.balance ?? 0)}
                 </h1>
                 <button
@@ -237,33 +237,33 @@ export default function DashboardPage() {
             </div>
 
             {/* Integrated Quick Actions */}
-            <div className="relative mt-6 pt-5 border-t border-white/10 grid grid-cols-3 gap-2.5 sm:gap-3">
+            <div className="relative mt-6 pt-5 border-t border-white/10 grid grid-cols-3 gap-2 sm:gap-3">
               <Link
                 to="/topup"
-                className="min-h-[48px] rounded-xl bg-blue-600 hover:bg-blue-500 text-white px-3 py-2.5 flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold transition-colors"
+                className="min-h-[48px] rounded-xl bg-blue-600 hover:bg-blue-500 text-white px-2 sm:px-3 py-2.5 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-[11px] sm:text-sm font-semibold transition-colors text-center"
               >
                 <PlusCircle className="w-4 h-4 shrink-0" />
-                <span>Top Up</span>
+                <span className="truncate max-w-full">Top Up</span>
               </Link>
               <Link
                 to="/transfer"
-                className="min-h-[48px] rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-white px-3 py-2.5 flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold transition-colors"
+                className="min-h-[48px] rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-white px-2 sm:px-3 py-2.5 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-[11px] sm:text-sm font-semibold transition-colors text-center"
               >
                 <ArrowLeftRight className="w-4 h-4 shrink-0" />
-                <span>Transfer</span>
+                <span className="truncate max-w-full">Transfer</span>
               </Link>
               <Link
                 to="/cards"
-                className="min-h-[48px] rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-white px-3 py-2.5 flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold transition-colors"
+                className="min-h-[48px] rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-white px-2 sm:px-3 py-2.5 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-[11px] sm:text-sm font-semibold transition-colors text-center"
               >
                 <CreditCard className="w-4 h-4 shrink-0" />
-                <span>Cards</span>
+                <span className="truncate max-w-full">Cards</span>
               </Link>
             </div>
           </div>
 
           {/* Right Summary Stack */}
-          <div className="lg:col-span-5 flex flex-col gap-4">
+          <div className="lg:col-span-5 min-w-0 flex flex-col gap-4">
             {/* Cash Flow Card */}
             <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 flex-1 flex flex-col justify-between">
               <div className="flex items-center justify-between gap-2">
@@ -350,8 +350,8 @@ export default function DashboardPage() {
 
         {/* Recent Activity Ledger */}
         <section className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
-          <div className="px-5 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-            <div>
+          <div className="px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="min-w-0">
               <h2 className="font-display text-base sm:text-lg font-semibold text-slate-900 dark:text-white">
                 Recent Activity
               </h2>
@@ -360,7 +360,7 @@ export default function DashboardPage() {
               </p>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
               <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
                 {[
                   { id: 'all', label: 'All' },
@@ -423,9 +423,9 @@ export default function DashboardPage() {
                 return (
                   <div
                     key={tx.id}
-                    className="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
+                    className="px-4 sm:px-6 py-4 flex items-center justify-between gap-3 sm:gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
                   >
-                    <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="flex items-center gap-3 min-w-0 flex-1">
                       <div
                         className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
                           isCredit

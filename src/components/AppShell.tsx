@@ -103,7 +103,7 @@ export function AppShell({ children, title }: AppShellProps) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 dark:bg-[#070b14] text-slate-900 dark:text-slate-100 flex">
+    <div className="min-h-screen overflow-x-clip bg-slate-100 dark:bg-[#070b14] text-slate-900 dark:text-slate-100 flex">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 z-30">
         <div className="h-16 px-6 flex items-center border-b border-slate-200 dark:border-slate-800">
@@ -148,10 +148,10 @@ export function AppShell({ children, title }: AppShellProps) {
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex-1 lg:pl-64 flex flex-col min-w-0">
+      <div className="flex-1 lg:pl-64 flex flex-col min-w-0 max-w-full">
         {/* Top Bar */}
-        <header className="sticky top-0 z-30 h-14 lg:h-16 bg-slate-100/90 dark:bg-[#070b14]/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 lg:px-8 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
+        <header className="sticky top-0 z-30 h-14 lg:h-16 bg-slate-100/90 dark:bg-[#070b14]/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-3.5 sm:px-4 lg:px-8 flex items-center justify-between gap-2.5 sm:gap-4">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
             <Link to="/dashboard" className="lg:hidden shrink-0">
               <SwiftLogo size="sm" showText={false} />
             </Link>
@@ -194,7 +194,7 @@ export function AppShell({ children, title }: AppShellProps) {
                     className="fixed inset-0 z-30"
                     onClick={() => setNotifOpen(false)}
                   />
-                  <div className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl z-40 overflow-hidden">
+                  <div className="fixed top-14 left-3.5 right-3.5 sm:absolute sm:top-full sm:left-auto sm:right-0 sm:mt-2 sm:w-80 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl z-40 overflow-hidden">
                     <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
                       <span className="text-sm font-semibold">Notifications</span>
                       <span className="text-xs text-slate-500 dark:text-slate-400">
@@ -247,7 +247,7 @@ export function AppShell({ children, title }: AppShellProps) {
         </header>
 
         {/* Main Viewport */}
-        <main className="flex-1 px-4 py-5 pb-24 lg:px-8 lg:py-8 lg:pb-12 max-w-6xl w-full mx-auto">
+        <main className="flex-1 px-3.5 sm:px-4 py-5 pb-24 lg:px-8 lg:py-8 lg:pb-12 max-w-6xl w-full mx-auto min-w-0">
           {children}
         </main>
       </div>
@@ -267,14 +267,14 @@ export function AppShell({ children, title }: AppShellProps) {
               <Link
                 key={tab.path}
                 to={tab.path}
-                className={`flex flex-col items-center justify-center min-h-[44px] text-[11px] font-medium transition-colors ${
+                className={`flex flex-col items-center justify-center min-h-[44px] min-w-0 px-1 text-[11px] font-medium transition-colors ${
                   active
                     ? 'text-blue-600 dark:text-blue-400'
                     : 'text-slate-500 dark:text-slate-400'
                 }`}
               >
-                <Icon className="w-5 h-5 mb-0.5" />
-                <span>{tab.label}</span>
+                <Icon className="w-5 h-5 mb-0.5 shrink-0" />
+                <span className="truncate max-w-full">{tab.label}</span>
               </Link>
             );
           })}

@@ -401,7 +401,7 @@ export default function TransferPage() {
               setTab('local');
               resetMessages();
             }}
-            className={`min-h-[44px] rounded-xl text-sm font-semibold transition-colors ${
+            className={`min-h-[44px] px-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors truncate ${
               tab === 'local'
                 ? 'bg-blue-600 text-white'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -415,7 +415,7 @@ export default function TransferPage() {
               setTab('international');
               resetMessages();
             }}
-            className={`min-h-[44px] rounded-xl text-sm font-semibold transition-colors ${
+            className={`min-h-[44px] px-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors truncate ${
               tab === 'international'
                 ? 'bg-blue-600 text-white'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -428,13 +428,13 @@ export default function TransferPage() {
         {successInfo && (
           <div className="rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 p-4 sm:p-5 flex items-start gap-3">
             <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-            <div className="text-sm">
+            <div className="text-sm min-w-0 flex-1">
               <p className="font-semibold text-emerald-900 dark:text-emerald-200">
                 {tab === 'local' ? 'Transfer Completed' : 'International Transfer Submitted'}
               </p>
-              <p className="text-emerald-800 dark:text-emerald-300 mt-0.5">
+              <p className="text-emerald-800 dark:text-emerald-300 mt-0.5 break-words">
                 {formatCurrency(successInfo.amount)} to {successInfo.recipient} (Ref:{' '}
-                <span className="font-mono-num">{successInfo.reference}</span>)
+                <span className="font-mono-num break-all">{successInfo.reference}</span>)
               </p>
             </div>
           </div>
@@ -729,25 +729,27 @@ export default function TransferPage() {
           {/* Transfer Summary */}
           <div className="rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-4 space-y-2 text-xs sm:text-sm">
             <p className="font-semibold text-slate-900 dark:text-white">Transfer Summary</p>
-            <div className="flex justify-between text-slate-600 dark:text-slate-300">
-              <span>Recipient</span>
-              <span className="font-medium text-slate-900 dark:text-white">{summaryRecipient}</span>
+            <div className="flex justify-between gap-3 text-slate-600 dark:text-slate-300">
+              <span className="shrink-0">Recipient</span>
+              <span className="font-medium text-slate-900 dark:text-white min-w-0 text-right truncate">
+                {summaryRecipient}
+              </span>
             </div>
-            <div className="flex justify-between text-slate-600 dark:text-slate-300">
-              <span>Transfer Type</span>
-              <span className="font-medium text-slate-900 dark:text-white">
+            <div className="flex justify-between gap-3 text-slate-600 dark:text-slate-300">
+              <span className="shrink-0">Transfer Type</span>
+              <span className="font-medium text-slate-900 dark:text-white min-w-0 text-right truncate">
                 {tab === 'local' ? 'Local Transfer' : `International (${intlChannel.toUpperCase()})`}
               </span>
             </div>
-            <div className="flex justify-between text-slate-600 dark:text-slate-300">
-              <span>Transfer Fee</span>
-              <span className="font-mono-num font-medium text-emerald-600 dark:text-emerald-400">
+            <div className="flex justify-between gap-3 text-slate-600 dark:text-slate-300">
+              <span className="shrink-0">Transfer Fee</span>
+              <span className="font-mono-num font-medium text-emerald-600 dark:text-emerald-400 shrink-0">
                 $0.00
               </span>
             </div>
-            <div className="pt-2 border-t border-slate-200 dark:border-slate-700 flex justify-between font-semibold text-slate-900 dark:text-white">
-              <span>Total Amount</span>
-              <span className="font-mono-num">
+            <div className="pt-2 border-t border-slate-200 dark:border-slate-700 flex justify-between gap-3 font-semibold text-slate-900 dark:text-white">
+              <span className="shrink-0">Total Amount</span>
+              <span className="font-mono-num shrink-0">
                 {Number.isFinite(numericAmount) && numericAmount > 0 ? formatCurrency(numericAmount) : '$0.00'}
               </span>
             </div>

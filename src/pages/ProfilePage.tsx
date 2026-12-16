@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Camera, CheckCircle2, KeyRound, LogOut, MessageCircle, Shield, UserCheck } from 'lucide-react';
 import { updatePassword, updateProfile as updateFirebaseProfile } from 'firebase/auth';
-import { doc, serverTimestamp, updateDoc } from 'firebase/firestore';
+import { doc, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore';
 import { AppShell } from '../components/AppShell';
 import { COUNTRIES, DEFAULT_AVATAR_URL } from '../constants/defaults';
 import { useAuth } from '../context/AuthContext';
@@ -65,17 +65,30 @@ export default function ProfilePage() {
     if (!user || !profile) return;
     setError('');
     setMessage('');
+
+    const cleanName = fullName.trim().slice(0, 100);
+    const numericAge = Number(age);
+    if (!cleanName) {
+      setError('Please enter your full name.');
+      return;
+    }
+    if (!Number.isFinite(numericAge) || numericAge < 18 || numericAge > 120) {
+      setError('Age must be between 18 and 120.');
+      return;
+    }
+
     setSaving(true);
     try {
-      const cleanName = fullName.trim().slice(0, 100);
       await updateDoc(doc(db, 'users', user.uid), {
         fullName: cleanName,
-        age: Number(age),
+        age: numericAge,
         country,
         updatedAt: serverTimestamp(),
       });
-      await updateDoc(doc(db, 'accountLookup', profile.accountNumber), {
+      await setDoc(doc(db, 'accountLookup', profile.accountNumber), {
+        uid: user.uid,
         fullName: cleanName,
+        accountNumber: profile.accountNumber,
       });
       if (auth.currentUser) {
         await updateFirebaseProfile(auth.currentUser, { displayName: cleanName });
@@ -204,7 +217,7 @@ export default function ProfilePage() {
             </label>
           </div>
 
-          <div className="flex-1 text-center sm:text-left space-y-1.5 min-w-0">
+          <div className="w-full sm:flex-1 text-center sm:text-left space-y-1.5 min-w-0">
             <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-white truncate">
               {profile?.fullName}
             </h1>
@@ -245,22 +258,22 @@ export default function ProfilePage() {
                 setError('');
                 setActiveModal('edit');
               }}
-              className="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
+              className="w-full px-4 sm:px-5 py-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
             >
-              <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+              <div className="flex items-center gap-3 min-w-0 flex-1">
+                <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
                   <UserCheck className="w-5 h-5" />
                 </div>
-                <div>
+                <div className="min-w-0 flex-1">
                   <p className="text-sm font-semibold text-slate-900 dark:text-white">
                     Edit Profile
                   </p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
                     Update your name, age, and country
                   </p>
                 </div>
               </div>
-              <span className="text-xs font-semibold text-blue-600 dark:text-blue-400">Edit</span>
+              <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 shrink-0">Edit</span>
             </button>
 
             <button
@@ -269,22 +282,22 @@ export default function ProfilePage() {
                 setError('');
                 setActiveModal('password');
               }}
-              className="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
+              className="w-full px-4 sm:px-5 py-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
             >
-              <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+              <div className="flex items-center gap-3 min-w-0 flex-1">
+                <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
                   <KeyRound className="w-5 h-5" />
                 </div>
-                <div>
+                <div className="min-w-0 flex-1">
                   <p className="text-sm font-semibold text-slate-900 dark:text-white">
                     Change Password
                   </p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
                     Update your login password
                   </p>
                 </div>
               </div>
-              <span className="text-xs font-semibold text-blue-600 dark:text-blue-400">Update</span>
+              <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 shrink-0">Update</span>
             </button>
 
             <button
@@ -293,22 +306,22 @@ export default function ProfilePage() {
                 setError('');
                 setActiveModal('pin');
               }}
-              className="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
+              className="w-full px-4 sm:px-5 py-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
             >
-              <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+              <div className="flex items-center gap-3 min-w-0 flex-1">
+                <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
                   <Shield className="w-5 h-5" />
                 </div>
-                <div>
+                <div className="min-w-0 flex-1">
                   <p className="text-sm font-semibold text-slate-900 dark:text-white">
                     Change Transaction PIN
                   </p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
                     Update your 4-digit transfer authorization PIN
                   </p>
                 </div>
               </div>
-              <span className="text-xs font-semibold text-blue-600 dark:text-blue-400">Change</span>
+              <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 shrink-0">Change</span>
             </button>
           </div>
         </section>

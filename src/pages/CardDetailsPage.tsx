@@ -156,9 +156,9 @@ export default function CardDetailsPage() {
                   { label: 'City', value: card.billingCity },
                   { label: 'ZIP Code', value: card.billingZip },
                 ].map((item) => (
-                  <div key={item.label} className="flex items-center justify-between text-xs sm:text-sm gap-4">
-                    <span className="text-slate-500 dark:text-slate-400">{item.label}</span>
-                    <span className="font-semibold text-slate-900 dark:text-white text-right">
+                  <div key={item.label} className="flex items-start justify-between text-xs sm:text-sm gap-4">
+                    <span className="text-slate-500 dark:text-slate-400 shrink-0">{item.label}</span>
+                    <span className="font-semibold text-slate-900 dark:text-white text-right min-w-0 break-words">
                       {item.value}
                     </span>
                   </div>
@@ -183,16 +183,16 @@ export default function CardDetailsPage() {
               ) : (
                 <div className="divide-y divide-slate-100 dark:divide-slate-800">
                   {activity.map((tx) => (
-                    <div key={tx.id} className="px-5 py-3.5 flex items-center justify-between gap-4">
-                      <div>
-                        <p className="text-sm font-semibold text-slate-900 dark:text-white">
+                    <div key={tx.id} className="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3">
+                      <div className="min-w-0 flex-1">
+                        <p className="text-sm font-semibold text-slate-900 dark:text-white truncate">
                           {tx.title}
                         </p>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">
+                        <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
                           {formatTimestamp(tx.createdAt)}
                         </p>
                       </div>
-                      <div className="text-right">
+                      <div className="text-right shrink-0">
                         <p className="text-sm font-semibold font-mono-num">
                           {tx.direction === 'credit' ? '+' : '-'}
                           {formatCurrency(tx.amount)}

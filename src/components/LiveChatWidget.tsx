@@ -150,7 +150,7 @@ export function LiveChatWidget() {
   if (!user || !profile) return null;
 
   return (
-    <div className="fixed bottom-20 right-4 lg:bottom-6 lg:right-6 z-40">
+    <div className="fixed bottom-20 right-3 sm:right-4 lg:bottom-6 lg:right-6 z-40 max-w-[calc(100vw-1.5rem)]">
       <AnimatePresence>
         {chatOpen && (
           <motion.div
@@ -158,7 +158,7 @@ export function LiveChatWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={{ duration: 0.18 }}
-            className="mb-3 w-[calc(100vw-2rem)] sm:w-96 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden flex flex-col max-h-[70vh]"
+            className="mb-3 w-[calc(100vw-1.5rem)] sm:w-96 max-w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden flex flex-col max-h-[70vh]"
           >
             {/* Header */}
             <div className="px-4 py-3.5 bg-slate-900 dark:bg-slate-950 text-white flex items-center justify-between border-b border-slate-800">
@@ -207,7 +207,7 @@ export function LiveChatWidget() {
                         {isUser ? 'You' : msg.senderName || 'Support Agent'} · {formatTimestamp(msg.createdAt)}
                       </span>
                       <div
-                        className={`max-w-[82%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
+                        className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed break-words ${
                           isUser
                             ? 'bg-blue-600 text-white rounded-br-sm'
                             : 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-bl-sm'
@@ -239,13 +239,13 @@ export function LiveChatWidget() {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Write a message..."
                 maxLength={2000}
-                className="flex-1 min-h-[42px] px-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="flex-1 min-w-0 min-h-[42px] px-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600"
               />
               <button
                 type="submit"
                 disabled={sending || !input.trim()}
                 aria-label="Send message"
-                className="min-h-[42px] min-w-[42px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center transition-colors disabled:opacity-50"
+                className="min-h-[42px] min-w-[42px] shrink-0 rounded-xl bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center transition-colors disabled:opacity-50"
               >
                 <Send className="w-4 h-4" />
               </button>

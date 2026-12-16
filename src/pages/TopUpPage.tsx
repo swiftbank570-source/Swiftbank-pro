@@ -118,6 +118,10 @@ export default function TopUpPage() {
       setError('Please enter a valid deposit amount greater than $0.');
       return;
     }
+    if (numericAmount > 10000000) {
+      setError('Maximum single deposit amount is $10,000,000.');
+      return;
+    }
     if (!isSelectedMethodEnabled()) {
       setError('This deposit method is currently disabled by the administrator.');
       return;
@@ -137,11 +141,22 @@ export default function TopUpPage() {
 
   const handleSubmitPayment = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!user || !profile) return;
     setError('');
+    if (!user) {
+      setError('Please sign in to submit a deposit request.');
+      return;
+    }
+    if (!profile) {
+      setError('Your account profile is still loading or incomplete. Please refresh and try again.');
+      return;
+    }
 
     if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
       setError('Invalid deposit amount.');
+      return;
+    }
+    if (numericAmount > 10000000) {
+      setError('Maximum single deposit amount is $10,000,000.');
       return;
     }
     if (!receiptFile && !txHash.trim()) {
@@ -160,16 +175,33 @@ export default function TopUpPage() {
       const txId = `dep_${depositId}`;
       const notifId = generateId('ntf');
 
+      const safeUserName =
+        (profile.fullName || user.displayName || 'Swift Bank Customer').trim().slice(0, 100) ||
+        'Swift Bank Customer';
+      const rawEmail = (profile.email || user.email || '').trim().slice(0, 150);
+      const safeUserEmail = rawEmail.length >= 3 ? rawEmail : 'user@swiftbank.demo';
+      const safeTxHash = txHash.trim().slice(0, 200);
+      const safeReceiptUrl = (receiptUrl || '').trim().slice(0, 1000);
+      const safeTxTitle = `Deposit via ${methodLabels[effectiveMethod]}`.slice(0, 120);
+      const safeTxSubtitle = (
+        safeTxHash ? `Ref: ${safeTxHash.slice(0, 24)}` : 'Pending verification'
+      ).slice(0, 200);
+      const safeNotifMessage =
+        `Your ${formatCurrency(numericAmount)} ${methodLabels[effectiveMethod]} deposit is pending admin verification.`.slice(
+          0,
+          400,
+        );
+
       const batch = writeBatch(db);
       batch.set(doc(db, 'deposits', depositId), {
         id: depositId,
         userId: user.uid,
-        userName: profile.fullName,
-        userEmail: profile.email,
+        userName: safeUserName,
+        userEmail: safeUserEmail,
         amount: numericAmount,
         method: effectiveMethod,
-        txHash: txHash.trim().slice(0, 200),
-        receiptUrl,
+        txHash: safeTxHash,
+        receiptUrl: safeReceiptUrl,
         status: 'Pending',
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
@@ -179,8 +211,8 @@ export default function TopUpPage() {
         id: txId,
         userId: user.uid,
         type: 'deposit',
-        title: `Deposit via ${methodLabels[effectiveMethod]}`,
-        subtitle: txHash.trim() ? `Ref: ${txHash.trim().slice(0, 24)}` : 'Pending verification',
+        title: safeTxTitle,
+        subtitle: safeTxSubtitle,
         amount: numericAmount,
         direction: 'credit',
         status: 'Pending',
@@ -192,7 +224,7 @@ export default function TopUpPage() {
         id: notifId,
         userId: user.uid,
         title: 'Deposit Request Submitted',
-        message: `Your ${formatCurrency(numericAmount)} ${methodLabels[effectiveMethod]} deposit is pending admin verification.`,
+        message: safeNotifMessage,
         type: 'info',
         read: false,
         createdAt: serverTimestamp(),
@@ -395,18 +427,18 @@ export default function TopUpPage() {
         {/* Step 2: Complete Payment */}
         {step === 'complete' && (
           <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-7 space-y-6">
-            <div className="flex items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
               <button
                 type="button"
                 onClick={() => setStep('select')}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white shrink-0"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Back</span>
               </button>
-              <div className="text-right">
+              <div className="text-right min-w-0">
                 <p className="text-xs text-slate-500 dark:text-slate-400">Complete Payment</p>
-                <p className="text-base font-bold font-mono-num text-slate-900 dark:text-white">
+                <p className="text-sm sm:text-base font-bold font-mono-num text-slate-900 dark:text-white break-words">
                   {formatCurrency(numericAmount)} · {methodLabels[effectiveMethod]}
                 </p>
               </div>
@@ -426,15 +458,15 @@ export default function TopUpPage() {
                   { label: 'SWIFT Code', value: depositMethods.bankTransfer.swiftCode },
                   { label: 'Bank Address', value: depositMethods.bankTransfer.bankAddress },
                 ].map((row) => (
-                  <div key={row.label} className="flex items-center justify-between gap-3 text-xs sm:text-sm">
-                    <span className="text-slate-500 dark:text-slate-400">{row.label}</span>
-                    <div className="flex items-center gap-2 font-medium text-slate-900 dark:text-white text-right">
-                      <span className="font-mono-num">{row.value}</span>
+                  <div key={row.label} className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-3 text-xs sm:text-sm">
+                    <span className="text-slate-500 dark:text-slate-400 shrink-0">{row.label}</span>
+                    <div className="flex items-center justify-between sm:justify-end gap-2 font-medium text-slate-900 dark:text-white min-w-0">
+                      <span className="font-mono-num break-words sm:text-right min-w-0">{row.value}</span>
                       <button
                         type="button"
                         onClick={() => void copyValue(row.label, row.value)}
                         aria-label={`Copy ${row.label}`}
-                        className="p-1.5 rounded-lg hover:bg-blue-100 dark:hover:bg-slate-700"
+                        className="p-1.5 rounded-lg hover:bg-blue-100 dark:hover:bg-slate-700 shrink-0"
                       >
                         {copiedField === row.label ? (
                           <Check className="w-3.5 h-3.5 text-emerald-500" />
@@ -589,9 +621,9 @@ export default function TopUpPage() {
                 <label className="block text-xs font-medium mb-1.5">
                   Upload Payment Receipt
                 </label>
-                <label className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/40 p-5 cursor-pointer hover:border-blue-500 transition-colors">
-                  <Upload className="w-6 h-6 text-slate-400 mb-2" />
-                  <span className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                <label className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/40 p-5 cursor-pointer hover:border-blue-500 transition-colors overflow-hidden">
+                  <Upload className="w-6 h-6 text-slate-400 mb-2 shrink-0" />
+                  <span className="text-xs font-medium text-slate-700 dark:text-slate-300 max-w-full truncate text-center">
                     {receiptFile ? receiptFile.name : 'Tap to choose receipt image (JPG, PNG, WEBP)'}
                   </span>
                   <input
@@ -660,16 +692,16 @@ export default function TopUpPage() {
           ) : (
             <div className="divide-y divide-slate-100 dark:divide-slate-800">
               {myDeposits.map((dep) => (
-                <div key={dep.id} className="px-5 py-3.5 flex items-center justify-between gap-4">
-                  <div>
-                    <p className="text-sm font-semibold text-slate-900 dark:text-white">
+                <div key={dep.id} className="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-semibold text-slate-900 dark:text-white truncate">
                       {methodLabels[dep.method]}
                     </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
                       {formatTimestamp(dep.createdAt)}
                     </p>
                   </div>
-                  <div className="text-right">
+                  <div className="text-right shrink-0">
                     <p className="text-sm font-semibold font-mono-num">
                       {formatCurrency(dep.amount)}
                     </p>

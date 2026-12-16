@@ -131,9 +131,9 @@ export default function AdminSecurityPage() {
 
   return (
     <AdminShell title="Security Management">
-      <div className="grid lg:grid-cols-12 gap-6">
+      <div className="grid lg:grid-cols-12 gap-5 sm:gap-6">
         {/* Left: User List */}
-        <div className="lg:col-span-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[75vh]">
+        <div className="min-w-0 lg:col-span-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[50vh] lg:max-h-[75vh]">
           <div className="p-4 border-b border-slate-200 dark:border-slate-800">
             <div className="relative">
               <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -159,13 +159,13 @@ export default function AdminSecurityPage() {
                     active ? 'bg-blue-50 dark:bg-blue-950/50' : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
                   }`}
                 >
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1">
                     <p className="text-sm font-semibold truncate">{u.fullName}</p>
                     <p className="text-xs text-slate-500 truncate">
                       {u.accountNumber} · Transfers: {u.transferCount || 0}
                     </p>
                   </div>
-                  <span className="text-[11px] font-semibold capitalize text-slate-500">
+                  <span className="shrink-0 text-[11px] font-semibold capitalize text-slate-500">
                     {u.accountStatus}
                   </span>
                 </button>
@@ -175,9 +175,9 @@ export default function AdminSecurityPage() {
         </div>
 
         {/* Right: Security Configuration Form */}
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           {!selectedUser ? (
-            <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center">
+            <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 text-center">
               <ShieldAlert className="w-8 h-8 text-blue-600 dark:text-blue-400 mx-auto mb-3" />
               <h2 className="font-display text-lg font-semibold">Select a User</h2>
               <p className="text-sm text-slate-500 mt-1">
@@ -187,11 +187,11 @@ export default function AdminSecurityPage() {
           ) : (
             <form
               onSubmit={handleSave}
-              className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-5"
+              className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-5"
             >
               <div className="border-b border-slate-200 dark:border-slate-800 pb-4">
-                <h2 className="font-display text-lg font-bold">{selectedUser.fullName}</h2>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <h2 className="font-display text-lg font-bold truncate">{selectedUser.fullName}</h2>
+                <p className="text-xs text-slate-500 mt-0.5 break-words">
                   {selectedUser.email} · Account {selectedUser.accountNumber} · Completed Transfers:{' '}
                   <strong className="font-mono-num">{selectedUser.transferCount || 0}</strong>
                 </p>

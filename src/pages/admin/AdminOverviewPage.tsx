@@ -86,21 +86,21 @@ export default function AdminOverviewPage() {
           <p className="text-sm text-slate-600 dark:text-slate-400">
             Manage customer balances, deposits, transfers, cards, and platform settings.
           </p>
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
             <Link
               to="/admin/users"
-              className="min-h-[42px] px-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors"
+              className="flex-1 sm:flex-initial min-h-[42px] px-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
             >
-              <DollarSign className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              <DollarSign className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
               <span>Add / Adjust Balance</span>
             </Link>
             <button
               type="button"
               disabled={users.length === 0}
               onClick={() => setTxModalOpen(true)}
-              className="min-h-[42px] px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors disabled:opacity-50"
+              className="flex-1 sm:flex-initial min-h-[42px] px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
             >
-              <Plus className="w-4 h-4" />
+              <Plus className="w-4 h-4 shrink-0" />
               <span>Add Transaction</span>
             </button>
           </div>
@@ -112,10 +112,10 @@ export default function AdminOverviewPage() {
             <Link
               key={s.label}
               to={s.to}
-              className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 p-4 sm:p-5 transition-colors"
+              className="min-w-0 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 p-4 sm:p-5 transition-colors"
             >
-              <p className="text-xs text-slate-500 dark:text-slate-400">{s.label}</p>
-              <p className="mt-2 font-display text-xl sm:text-2xl font-bold font-mono-num text-slate-900 dark:text-white truncate">
+              <p className="text-xs text-slate-500 dark:text-slate-400 truncate">{s.label}</p>
+              <p className="mt-2 font-display text-lg sm:text-2xl font-bold font-mono-num text-slate-900 dark:text-white truncate">
                 {s.value}
               </p>
             </Link>
@@ -123,8 +123,8 @@ export default function AdminOverviewPage() {
         </div>
 
         {/* Recent Users & Recent Transactions */}
-        <div className="grid lg:grid-cols-2 gap-6">
-          <section className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
+        <div className="grid lg:grid-cols-2 gap-5 sm:gap-6">
+          <section className="min-w-0 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
             <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
               <h2 className="font-display text-base font-semibold">Recent Users</h2>
               <Link to="/admin/users" className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
@@ -155,10 +155,10 @@ export default function AdminOverviewPage() {
             )}
           </section>
 
-          <section className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
-            <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <section className="min-w-0 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
               <h2 className="font-display text-base font-semibold">Recent Transactions</h2>
-              <Link to="/admin/transfers" className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+              <Link to="/admin/transfers" className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline shrink-0">
                 View All
               </Link>
             </div>
@@ -167,8 +167,8 @@ export default function AdminOverviewPage() {
             ) : (
               <div className="divide-y divide-slate-100 dark:divide-slate-800">
                 {recentTx.map((tx) => (
-                  <div key={tx.id} className="px-5 py-3.5 flex items-center justify-between gap-3">
-                    <div className="min-w-0">
+                  <div key={tx.id} className="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3">
+                    <div className="min-w-0 flex-1">
                       <p className="text-sm font-semibold truncate">{tx.title}</p>
                       <p className="text-xs text-slate-500 truncate">
                         {formatTimestamp(tx.createdAt)}

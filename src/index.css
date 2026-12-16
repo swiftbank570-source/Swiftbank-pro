@@ -11,12 +11,20 @@
   html {
     font-family: var(--font-body);
     scroll-behavior: smooth;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   body {
     background-color: #f1f5f9;
     color: #0f172a;
-    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  #root {
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   html.dark body {

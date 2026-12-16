@@ -100,7 +100,7 @@ export function AdjustBalanceModal({ user, onClose, onSuccess }: AdjustBalanceMo
             title: mode === 'credit' ? 'Balance Credited' : 'Balance Updated',
             message: `${formatCurrency(num)} was ${
               mode === 'credit' ? 'added to' : 'deducted from'
-            } your account (${cleanNote || 'Account update'}).`,
+            } your account (${cleanNote || 'Account update'}).`.slice(0, 400),
             type: mode === 'credit' ? 'success' : 'info',
             read: false,
             createdAt: serverTimestamp(),
@@ -122,14 +122,14 @@ export function AdjustBalanceModal({ user, onClose, onSuccess }: AdjustBalanceMo
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-      <div className="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-          <div>
-            <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3.5 sm:p-4 bg-slate-950/60 backdrop-blur-xs">
+      <div className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl">
+        <div className="px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+          <div className="min-w-0 flex-1">
+            <h2 className="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white truncate">
               Add or Adjust Balance
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
               {user.fullName} · {user.accountNumber}
             </p>
           </div>
@@ -137,13 +137,13 @@ export function AdjustBalanceModal({ user, onClose, onSuccess }: AdjustBalanceMo
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300"
+            className="shrink-0 w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4">
           <div className="rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-3.5 flex items-center justify-between">
             <span className="text-xs text-slate-500 dark:text-slate-400">Current Balance</span>
             <span className="font-display text-lg font-bold font-mono-num text-slate-900 dark:text-white">
@@ -399,7 +399,7 @@ export function AddTransactionModal({
             title: cleanTitle,
             message: `${direction === 'credit' ? '+' : '-'}${formatCurrency(num)} · ${status}${
               cleanSubtitle ? ` (${cleanSubtitle})` : ''
-            }`,
+            }`.slice(0, 400),
             type: status === 'Successful' ? 'success' : status === 'Failed' ? 'warning' : 'info',
             read: false,
             createdAt: serverTimestamp(),
@@ -419,11 +419,11 @@ export function AddTransactionModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs overflow-y-auto">
-      <div className="w-full max-w-lg my-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-          <div>
-            <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3.5 sm:p-4 bg-slate-950/60 backdrop-blur-xs">
+      <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl">
+        <div className="px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+          <div className="min-w-0 flex-1">
+            <h2 className="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white truncate">
               Add Transaction for Account
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -434,13 +434,13 @@ export function AddTransactionModal({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300"
+            className="shrink-0 w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4">
           {/* Customer Selection */}
           <div>
             <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">

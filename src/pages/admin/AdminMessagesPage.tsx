@@ -123,7 +123,7 @@ export default function AdminMessagesPage() {
     <AdminShell title="Messages">
       <div className="grid lg:grid-cols-12 gap-5 min-h-[70vh]">
         {/* Thread List */}
-        <div className="lg:col-span-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[75vh]">
+        <div className="min-w-0 lg:col-span-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[55vh] lg:max-h-[75vh]">
           <div className="px-4 py-3.5 border-b border-slate-200 dark:border-slate-800 font-display text-sm font-semibold">
             Conversations ({threads.length})
           </div>
@@ -167,27 +167,27 @@ export default function AdminMessagesPage() {
         </div>
 
         {/* Active Conversation */}
-        <div className="lg:col-span-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[75vh]">
+        <div className="min-w-0 lg:col-span-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col min-h-[420px] max-h-[75vh]">
           {!activeThread ? (
-            <div className="flex-1 flex items-center justify-center p-8 text-sm text-slate-500">
+            <div className="flex-1 flex items-center justify-center p-8 text-sm text-slate-500 text-center">
               Select a conversation to view messages and reply.
             </div>
           ) : (
             <>
-              <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
+              <div className="px-4 sm:px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3 min-w-0">
                 <img
                   src={activeThread.userAvatar || DEFAULT_AVATAR_URL}
                   alt={activeThread.userName}
                   referrerPolicy="no-referrer"
-                  className="w-9 h-9 rounded-full object-cover"
+                  className="w-9 h-9 rounded-full object-cover shrink-0"
                 />
-                <div>
-                  <p className="text-sm font-semibold">{activeThread.userName}</p>
-                  <p className="text-xs text-slate-500">{activeThread.userEmail}</p>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-semibold truncate">{activeThread.userName}</p>
+                  <p className="text-xs text-slate-500 truncate">{activeThread.userEmail}</p>
                 </div>
               </div>
 
-              <div className="flex-1 overflow-y-auto p-5 space-y-3 bg-slate-50 dark:bg-[#070b14]">
+              <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3 bg-slate-50 dark:bg-[#070b14]">
                 {messages.map((m) => {
                   const isAdminMsg = m.senderRole === 'admin';
                   return (
@@ -195,11 +195,11 @@ export default function AdminMessagesPage() {
                       key={m.id}
                       className={`flex flex-col ${isAdminMsg ? 'items-end' : 'items-start'}`}
                     >
-                      <span className="text-[11px] text-slate-400 mb-1">
+                      <span className="text-[11px] text-slate-400 mb-1 max-w-full truncate">
                         {isAdminMsg ? 'Support' : activeThread.userName} · {formatTimestamp(m.createdAt)}
                       </span>
                       <div
-                        className={`max-w-[78%] rounded-2xl px-4 py-2.5 text-sm ${
+                        className={`max-w-[85%] sm:max-w-[78%] rounded-2xl px-3.5 sm:px-4 py-2.5 text-sm break-words ${
                           isAdminMsg
                             ? 'bg-blue-600 text-white rounded-br-sm'
                             : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-bl-sm'
@@ -214,29 +214,29 @@ export default function AdminMessagesPage() {
               </div>
 
               {error && (
-                <div className="px-4 py-2 bg-red-50 dark:bg-red-950/60 text-xs text-red-600 dark:text-red-400 border-t border-red-200 dark:border-red-900">
+                <div className="px-4 py-2 bg-red-50 dark:bg-red-950/60 text-xs text-red-600 dark:text-red-400 border-t border-red-200 dark:border-red-900 break-words">
                   {error}
                 </div>
               )}
 
               <form
                 onSubmit={handleSendReply}
-                className="p-3.5 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2.5"
+                className="p-3 sm:p-3.5 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2"
               >
                 <input
                   type="text"
                   value={reply}
                   onChange={(e) => setReply(e.target.value)}
                   placeholder="Write a reply..."
-                  className="flex-1 min-h-[44px] px-4 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"
+                  className="min-w-0 flex-1 min-h-[44px] px-3.5 sm:px-4 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"
                 />
                 <button
                   type="submit"
                   disabled={sending || !reply.trim()}
-                  className="min-h-[44px] px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold flex items-center gap-2 disabled:opacity-50"
+                  className="shrink-0 min-h-[44px] px-3.5 sm:px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold flex items-center gap-1.5 disabled:opacity-50"
                 >
                   <Send className="w-4 h-4" />
-                  <span>Send</span>
+                  <span className="hidden sm:inline">Send</span>
                 </button>
               </form>
             </>

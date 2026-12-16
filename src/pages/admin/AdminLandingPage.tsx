@@ -99,7 +99,7 @@ export default function AdminLandingPage() {
         )}
 
         {/* Branding */}
-        <section className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+        <section className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-4">
           <h2 className="font-display text-base font-semibold">Logo & Favicon (Cloudinary)</h2>
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-3">
@@ -155,7 +155,7 @@ export default function AdminLandingPage() {
         </section>
 
         {/* Hero & About Us */}
-        <section className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+        <section className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-4">
           <h2 className="font-display text-base font-semibold">Hero & About Us</h2>
           <div>
             <label className="block text-xs font-medium mb-1">Hero Heading</label>
@@ -187,7 +187,7 @@ export default function AdminLandingPage() {
         </section>
 
         {/* Contact & Footer Links */}
-        <section className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+        <section className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-4">
           <h2 className="font-display text-base font-semibold">Contact Details & Footer Links</h2>
           <div className="grid sm:grid-cols-3 gap-3.5">
             <div className="sm:col-span-3">
@@ -220,7 +220,7 @@ export default function AdminLandingPage() {
           </div>
 
           <div className="grid sm:grid-cols-2 gap-4 pt-2">
-            <div className="space-y-2">
+            <div className="min-w-0 space-y-2">
               <p className="text-xs font-semibold">Company Footer Links</p>
               {companyLinks.map((lnk, idx) => (
                 <div key={idx} className="grid grid-cols-2 gap-2">
@@ -233,7 +233,7 @@ export default function AdminLandingPage() {
                       setCompanyLinks(next);
                     }}
                     placeholder="Label"
-                    className="min-h-[38px] px-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs"
+                    className="w-full min-w-0 min-h-[38px] px-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs"
                   />
                   <input
                     type="text"
@@ -244,13 +244,13 @@ export default function AdminLandingPage() {
                       setCompanyLinks(next);
                     }}
                     placeholder="#section"
-                    className="min-h-[38px] px-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs"
+                    className="w-full min-w-0 min-h-[38px] px-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs"
                   />
                 </div>
               ))}
             </div>
 
-            <div className="space-y-2">
+            <div className="min-w-0 space-y-2">
               <p className="text-xs font-semibold">Support Footer Links</p>
               {supportLinks.map((lnk, idx) => (
                 <div key={idx} className="grid grid-cols-2 gap-2">
@@ -263,7 +263,7 @@ export default function AdminLandingPage() {
                       setSupportLinks(next);
                     }}
                     placeholder="Label"
-                    className="min-h-[38px] px-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs"
+                    className="w-full min-w-0 min-h-[38px] px-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs"
                   />
                   <input
                     type="text"
@@ -274,7 +274,7 @@ export default function AdminLandingPage() {
                       setSupportLinks(next);
                     }}
                     placeholder="#section"
-                    className="min-h-[38px] px-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs"
+                    className="w-full min-w-0 min-h-[38px] px-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs"
                   />
                 </div>
               ))}
@@ -283,7 +283,7 @@ export default function AdminLandingPage() {
         </section>
 
         {/* FAQs */}
-        <section className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+        <section className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="font-display text-base font-semibold">FAQs</h2>
             <button
@@ -311,12 +311,12 @@ export default function AdminLandingPage() {
                       setFaqs(next);
                     }}
                     placeholder="Question"
-                    className="flex-1 min-h-[40px] px-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm"
+                    className="min-w-0 flex-1 min-h-[40px] px-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm"
                   />
                   <button
                     type="button"
                     onClick={() => setFaqs((prev) => prev.filter((_, i) => i !== idx))}
-                    className="w-9 h-9 rounded-xl bg-red-50 dark:bg-red-950/50 text-red-600 flex items-center justify-center"
+                    className="shrink-0 w-9 h-9 rounded-xl bg-red-50 dark:bg-red-950/50 text-red-600 flex items-center justify-center"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -340,7 +340,7 @@ export default function AdminLandingPage() {
         <button
           type="submit"
           disabled={saving}
-          className="min-h-[48px] px-7 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold disabled:opacity-60"
+          className="w-full sm:w-auto min-h-[48px] px-7 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold disabled:opacity-60"
         >
           {saving ? 'Saving...' : 'Publish Landing Changes'}
         </button>

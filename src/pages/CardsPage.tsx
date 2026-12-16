@@ -116,21 +116,33 @@ export default function CardsPage() {
       return;
     }
 
+    const cleanName = (cardholderName || profile.fullName || user.displayName || '').trim().slice(0, 100);
+    const cleanAddress = billingAddress.trim().slice(0, 200);
+    const cleanCity = billingCity.trim().slice(0, 100);
+    const cleanZip = billingZip.trim().slice(0, 20);
+    const rawEmail = (profile.email || user.email || '').trim().slice(0, 150);
+    const safeEmail = rawEmail.length >= 3 ? rawEmail : 'user@swiftbank.demo';
+
+    if (!cleanName || !cleanAddress || !cleanCity || !cleanZip) {
+      setError('Please complete all cardholder and billing address fields.');
+      return;
+    }
+
     setSubmitting(true);
     try {
       const appId = generateId('capp');
       await setDoc(doc(db, 'cardApplications', appId), {
         id: appId,
         userId: user.uid,
-        userEmail: profile.email,
+        userEmail: safeEmail,
         network,
         level,
         currency: 'USD',
         dailyLimit: limitVal,
-        cardholderName: cardholderName.trim().slice(0, 100),
-        billingAddress: billingAddress.trim().slice(0, 200),
-        billingCity: billingCity.trim().slice(0, 100),
-        billingZip: billingZip.trim().slice(0, 20),
+        cardholderName: cleanName,
+        billingAddress: cleanAddress,
+        billingCity: cleanCity,
+        billingZip: cleanZip,
         agreedToTerms: true,
         status: 'Pending',
         createdAt: serverTimestamp(),
@@ -177,7 +189,7 @@ export default function CardsPage() {
         </div>
 
         {/* Summary KPI Strip */}
-        <div className="grid grid-cols-3 gap-3 sm:gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
           <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5">
             <p className="text-xs text-slate-500 dark:text-slate-400">Active Cards</p>
             <p className="mt-1.5 font-display text-2xl font-bold font-mono-num text-slate-900 dark:text-white">
@@ -190,7 +202,7 @@ export default function CardsPage() {
               {pendingAppsCount}
             </p>
           </div>
-          <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5">
+          <div className="col-span-2 sm:col-span-1 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5">
             <p className="text-xs text-slate-500 dark:text-slate-400">Total Card Balance</p>
             <p className="mt-1.5 font-display text-xl sm:text-2xl font-bold font-mono-num text-slate-900 dark:text-white truncate">
               {formatCurrency(totalCardBalance)}
@@ -278,17 +290,17 @@ export default function CardsPage() {
             </div>
             <div className="divide-y divide-slate-100 dark:divide-slate-800">
               {applications.map((app) => (
-                <div key={app.id} className="px-5 py-3.5 flex items-center justify-between gap-4">
-                  <div>
-                    <p className="text-sm font-semibold text-slate-900 dark:text-white">
+                <div key={app.id} className="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-semibold text-slate-900 dark:text-white truncate">
                       {app.network} · {app.level}
                     </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
                       Daily limit {formatCurrency(app.dailyLimit)} · {formatTimestamp(app.createdAt)}
                     </p>
                   </div>
                   <span
-                    className={`text-xs font-semibold px-2.5 py-1 rounded-lg border ${
+                    className={`shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg border ${
                       app.status === 'Approved'
                         ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-900'
                         : app.status === 'Rejected'
@@ -332,13 +344,15 @@ export default function CardsPage() {
             <form onSubmit={handleApplySubmit} className="space-y-4">
               <div>
                 <label className="block text-xs font-medium mb-1.5">Card Type</label>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {(['Visa', 'Mastercard', 'American Express'] as CardNetwork[]).map((n) => (
                     <button
                       key={n}
                       type="button"
                       onClick={() => setNetwork(n)}
-                      className={`min-h-[42px] px-2 rounded-xl text-xs font-semibold border transition-colors ${
+                      className={`min-h-[42px] px-2.5 rounded-xl text-xs font-semibold border transition-colors ${
+                        n === 'American Express' ? 'col-span-2 sm:col-span-1' : ''
+                      } ${
                         network === n
                           ? 'bg-blue-600 text-white border-blue-600'
                           : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'

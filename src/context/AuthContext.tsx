@@ -25,20 +25,28 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [profileLoading, setProfileLoading] = useState(true);
 
   const checkAdminFlag = async (firebaseUser: User): Promise<boolean> => {
-    const normalizedEmail = firebaseUser.email?.toLowerCase() || '';
-    if (
-      Boolean(firebaseUser.emailVerified) &&
-      ADMIN_EMAILS.some((e) => e.toLowerCase() === normalizedEmail)
-    ) {
-      return true;
-    }
     try {
       const adminDoc = await getDoc(doc(db, 'admins', firebaseUser.uid));
       if (adminDoc.exists()) {
         return true;
       }
     } catch {
-      // Non-admin user reading own /admins doc may return false or not exist
+      // ignore read failure for non-admin
+    }
+    try {
+      const userDoc = await getDoc(doc(db, 'users', firebaseUser.uid));
+      if (userDoc.exists() && (userDoc.data() as Partial<UserProfile>)?.role === 'admin') {
+        return true;
+      }
+    } catch {
+      // ignore if user profile doesn't exist yet
+    }
+    const normalizedEmail = firebaseUser.email?.toLowerCase() || '';
+    if (
+      Boolean(firebaseUser.emailVerified) &&
+      ADMIN_EMAILS.some((e) => e.toLowerCase() === normalizedEmail)
+    ) {
+      return true;
     }
     return false;
   };
@@ -73,7 +81,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         doc(db, 'users', firebaseUser.uid),
         (snapshot) => {
           if (snapshot.exists()) {
-            setProfile(snapshot.data() as UserProfile);
+            const profileData = snapshot.data() as UserProfile;
+            setProfile(profileData);
+            if (profileData.role === 'admin') {
+              setIsAdmin(true);
+            }
           } else {
             setProfile(null);
           }

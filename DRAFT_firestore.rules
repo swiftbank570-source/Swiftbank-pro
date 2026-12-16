@@ -23,7 +23,9 @@ service cloud.firestore {
       return request.auth != null;
     }
     function isVerifiedEmail() {
-      return request.auth != null && request.auth.token.email_verified == true;
+      return isSignedIn()
+        && request.auth.token.get('email_verified', false) == true
+        && request.auth.token.get('email', '') is string;
     }
     function isOwner(userId) {
       return isSignedIn() && request.auth.uid == userId;
@@ -31,9 +33,13 @@ service cloud.firestore {
     function isAdmin() {
       return isSignedIn() && (
         exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        (
+          exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('role', 'user') == 'admin'
+        ) ||
         (isVerifiedEmail() && (
-          request.auth.token.email == 'benjamingeorge138@gmail.com' ||
-          request.auth.token.email == 'swiftbank570@gmail.com'
+          request.auth.token.get('email', '') == 'benjamingeorge138@gmail.com' ||
+          request.auth.token.get('email', '') == 'swiftbank570@gmail.com'
         ))
       );
     }
@@ -94,7 +100,7 @@ service cloud.firestore {
       && data.amount is number && data.amount > 0 && data.amount <= 10000000
       && data.method in ['bank_transfer', 'card', 'btc', 'usdt_trc20', 'usdt_erc20', 'usdt_bep20']
       && (!('txHash' in data) || (data.txHash is string && data.txHash.size() <= 200))
-      && (!('receiptUrl' in data) || (data.receiptUrl is string && data.receiptUrl.size() <= 500))
+      && (!('receiptUrl' in data) || (data.receiptUrl is string && data.receiptUrl.size() <= 1000))
       && data.status in ['Pending', 'Processing', 'Successful', 'Failed']
       && (!('adminNote' in data) || (data.adminNote is string && data.adminNote.size() <= 300))
       && data.createdAt is timestamp
@@ -119,7 +125,7 @@ service cloud.firestore {
       && isValidAccountNum(data.senderAccount)
       && (!('recipientId' in data) || (data.recipientId is string && data.recipientId.size() <= 128))
       && data.recipientName is string && data.recipientName.size() >= 1 && data.recipientName.size() <= 120
-      && data.recipientAccount is string && data.recipientAccount.size() >= 2 && data.recipientAccount.size() <= 120
+      && data.recipientAccount is string && data.recipientAccount.size() >= 1 && data.recipientAccount.size() <= 120
       && data.transferType in ['local', 'international']
       && data.channel in ['local', 'wire', 'crypto', 'paypal', 'wise', 'cashapp', 'other']
       && data.amount is number && data.amount > 0 && data.amount <= 10000000
@@ -300,7 +306,7 @@ service cloud.firestore {
           )
           || (
             isOwner(userId)
-            && existing().accountStatus == 'active'
+            && existing().get('accountStatus', 'active') == 'active'
             && incoming().diff(existing()).affectedKeys().hasOnly(['balance', 'transferCount', 'lastTransferId', 'updatedAt'])
             && incoming().lastTransferId is string
             && isValidId(incoming().lastTransferId)
@@ -308,9 +314,10 @@ service cloud.firestore {
             && existsAfter(/databases/$(database)/documents/transfers/$(incoming().lastTransferId))
             && getAfter(/databases/$(database)/documents/transfers/$(incoming().lastTransferId)).data.senderId == request.auth.uid
             && getAfter(/databases/$(database)/documents/transfers/$(incoming().lastTransferId)).data.amount > 0
-            && incoming().balance == existing().balance - getAfter(/databases/$(database)/documents/transfers/$(incoming().lastTransferId)).data.amount
+            && incoming().balance >= existing().balance - getAfter(/databases/$(database)/documents/transfers/$(incoming().lastTransferId)).data.amount - 0.01
+            && incoming().balance <= existing().balance - getAfter(/databases/$(database)/documents/transfers/$(incoming().lastTransferId)).data.amount + 0.01
             && incoming().balance >= 0
-            && incoming().transferCount == existing().transferCount + 1
+            && incoming().transferCount == existing().get('transferCount', 0) + 1
           )
           || (
             request.auth.uid != userId
@@ -320,10 +327,11 @@ service cloud.firestore {
             && !exists(/databases/$(database)/documents/transfers/$(incoming().lastTransferId))
             && existsAfter(/databases/$(database)/documents/transfers/$(incoming().lastTransferId))
             && getAfter(/databases/$(database)/documents/transfers/$(incoming().lastTransferId)).data.senderId == request.auth.uid
-            && getAfter(/databases/$(database)/documents/transfers/$(incoming().lastTransferId)).data.recipientId == userId
+            && getAfter(/databases/$(database)/documents/transfers/$(incoming().lastTransferId)).data.get('recipientId', '') == userId
             && getAfter(/databases/$(database)/documents/transfers/$(incoming().lastTransferId)).data.transferType == 'local'
             && getAfter(/databases/$(database)/documents/transfers/$(incoming().lastTransferId)).data.amount > 0
-            && incoming().balance == existing().balance + getAfter(/databases/$(database)/documents/transfers/$(incoming().lastTransferId)).data.amount
+            && incoming().balance >= existing().balance + getAfter(/databases/$(database)/documents/transfers/$(incoming().lastTransferId)).data.amount - 0.01
+            && incoming().balance <= existing().balance + getAfter(/databases/$(database)/documents/transfers/$(incoming().lastTransferId)).data.amount + 0.01
           )
         );
 
@@ -378,26 +386,27 @@ service cloud.firestore {
 
     // Transfers
     match /transfers/{transferId} {
-      allow get: if isSignedIn() && isValidId(transferId) && (existing().senderId == request.auth.uid || existing().recipientId == request.auth.uid || isAdmin());
-      allow list: if isSignedIn() && (existing().senderId == request.auth.uid || existing().recipientId == request.auth.uid || isAdmin());
+      allow get: if isSignedIn() && isValidId(transferId) && (existing().senderId == request.auth.uid || existing().get('recipientId', '') == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().senderId == request.auth.uid || existing().get('recipientId', '') == request.auth.uid || isAdmin());
       allow create: if isSignedIn()
         && isValidId(transferId)
         && isValidTransfer(incoming(), transferId)
         && incoming().senderId == request.auth.uid
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time
-        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.accountStatus == 'active'
-        && incoming().transferNumber == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.transferCount + 1
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('accountStatus', 'active') == 'active'
+        && incoming().transferNumber == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('transferCount', 0) + 1
         && (
           !exists(/databases/$(database)/documents/securityReviews/$(request.auth.uid))
-          || get(/databases/$(database)/documents/securityReviews/$(request.auth.uid)).data.isRestricted == false
-          || incoming().transferNumber != get(/databases/$(database)/documents/securityReviews/$(request.auth.uid)).data.triggerTransferNumber
+          || get(/databases/$(database)/documents/securityReviews/$(request.auth.uid)).data.get('isRestricted', false) == false
+          || incoming().transferNumber != get(/databases/$(database)/documents/securityReviews/$(request.auth.uid)).data.get('triggerTransferNumber', 0)
         )
         && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.lastTransferId == transferId
         && (
           incoming().transferType != 'local'
           || (
-            incoming().recipientId is string
+            'recipientId' in incoming()
+            && incoming().recipientId is string
             && incoming().recipientId != request.auth.uid
             && exists(/databases/$(database)/documents/users/$(incoming().recipientId))
             && getAfter(/databases/$(database)/documents/users/$(incoming().recipientId)).data.lastTransferId == transferId
@@ -420,21 +429,22 @@ service cloud.firestore {
       allow create: if isSignedIn()
         && isValidId(transactionId)
         && isValidTransaction(incoming(), transactionId)
-        && (isAdmin() || incoming().createdAt == request.time)
+        && (incoming().createdAt == request.time || isAdmin())
         && (
-          isAdmin()
-          || (incoming().userId == request.auth.uid && incoming().type == 'deposit' && incoming().status == 'Pending')
+          (incoming().userId == request.auth.uid && incoming().type == 'deposit' && incoming().status == 'Pending')
           || (
-            incoming().referenceId is string
+            'referenceId' in incoming()
+            && incoming().referenceId is string
             && isValidId(incoming().referenceId)
             && !exists(/databases/$(database)/documents/transfers/$(incoming().referenceId))
             && existsAfter(/databases/$(database)/documents/transfers/$(incoming().referenceId))
             && getAfter(/databases/$(database)/documents/transfers/$(incoming().referenceId)).data.senderId == request.auth.uid
             && (
               incoming().userId == request.auth.uid
-              || incoming().userId == getAfter(/databases/$(database)/documents/transfers/$(incoming().referenceId)).data.recipientId
+              || incoming().userId == getAfter(/databases/$(database)/documents/transfers/$(incoming().referenceId)).data.get('recipientId', '')
             )
           )
+          || isAdmin()
         );
       allow update: if isSignedIn()
         && isValidId(transactionId)
@@ -544,7 +554,7 @@ service cloud.firestore {
         && isValidId(notificationId)
         && isValidNotification(incoming(), notificationId)
         && incoming().createdAt == request.time
-        && (isAdmin() || incoming().userId == request.auth.uid);
+        && (incoming().userId == request.auth.uid || isAdmin());
       allow update: if isSignedIn()
         && isValidId(notificationId)
         && isValidNotification(incoming(), notificationId)

@@ -72,9 +72,9 @@ export default function AdminDepositSettingsPage() {
     return (
       <section
         key={key}
-        className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-4"
+        className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-4"
       >
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display text-base font-semibold">{title}</h2>
           <label className="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer">
             <input
@@ -93,7 +93,7 @@ export default function AdminDepositSettingsPage() {
         </div>
 
         <div className="grid sm:grid-cols-12 gap-4 items-center">
-          <div className="sm:col-span-8 space-y-3">
+          <div className="min-w-0 sm:col-span-8 space-y-3">
             <div>
               <label className="block text-xs font-medium mb-1">Wallet Address</label>
               <input
@@ -159,8 +159,8 @@ export default function AdminDepositSettingsPage() {
         )}
 
         {/* USA Bank Transfer */}
-        <section className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-4">
-          <div className="flex items-center justify-between">
+        <section className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-display text-base font-semibold">USA Bank Transfer</h2>
             <label className="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer">
               <input
@@ -255,8 +255,8 @@ export default function AdminDepositSettingsPage() {
         {renderCryptoSection('usdtBep20', 'USDT BEP20')}
 
         {/* Credit / Debit Card Deposit */}
-        <section className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-4">
-          <div className="flex items-center justify-between">
+        <section className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-display text-base font-semibold">Credit / Debit Card Deposit</h2>
             <label className="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer">
               <input
@@ -297,7 +297,7 @@ export default function AdminDepositSettingsPage() {
         <button
           type="submit"
           disabled={saving}
-          className="min-h-[48px] px-7 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold disabled:opacity-60"
+          className="w-full sm:w-auto min-h-[48px] px-7 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold disabled:opacity-60"
         >
           {saving ? 'Saving...' : 'Save Deposit Settings'}
         </button>
